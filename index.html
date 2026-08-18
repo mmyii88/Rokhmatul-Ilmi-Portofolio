@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rokhmatul Ilmi — Portofolio Administrasi & Gudang</title>
+<style id="portfolioStyle">
+:root{
+  --navy:#0A1120;
+  --navy2:#121B2E;
+  --navy3:#1A2740;
+  --cream:#F8F4E9;
+  --grey:#AAB8CB;
+  --grey-dim:#7688A0;
+  --teal:#00E6B8;
+  --amber:#FFB300;
+  --coral:#FF5A5F;
+  --violet:#8C7CFF;
+  --line:rgba(248,244,233,0.14);
+  --line-strong:rgba(248,244,233,0.28);
+  --radius:14px;
+  --shadow:0 20px 50px -20px rgba(0,0,0,0.6);
+  --serif:'Times New Roman', Times, 'Liberation Serif', Georgia, serif;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  background:
+    radial-gradient(ellipse 900px 500px at 85% -5%, rgba(0,230,184,0.13), transparent 60%),
+    radial-gradient(ellipse 700px 500px at 5% 15%, rgba(140,124,255,0.11), transparent 60%),
+    var(--navy);
+  color:var(--cream);
+  font-family:var(--serif);
+  font-size:12px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{
+  font-family:var(--serif);
+  font-weight:700;
+  letter-spacing:0.002em;
+  margin:0 0 8px;
+  line-height:1.18;
+}
+h1{font-size:clamp(24px,3.4vw,30px);}
+h2{font-size:20px;}
+h3{font-size:15px;}
+h4{font-size:14px;}
+p{color:var(--grey);margin:0 0 12px;font-size:12px;}
+a{color:inherit;}
+.mono{font-family:var(--serif);letter-spacing:0.01em;}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;}
+.icon{width:22px;height:22px;stroke:currentColor;stroke-width:2.3;fill:none;stroke-linecap:round;stroke-linejoin:round;display:block;}
+.icon-slot{display:inline-flex;align-items:center;justify-content:center;}
+.icon-slot.clickable{cursor:pointer;}
+body.editmode .icon-slot.clickable:hover{outline:2px dashed var(--amber);outline-offset:3px;border-radius:10px;}
+
+/* ---------- edit bar (editor copy only) ---------- */
+#editBar{
+  position:fixed;top:0;left:0;right:0;z-index:200;
+  background:var(--navy2);border-bottom:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:9px 18px;font-family:var(--serif);font-size:12px;color:var(--grey);gap:12px;
+}
+#editBar .eb-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap;}
+#editBar button{
+  font-family:var(--serif);font-size:12px;font-weight:700;
+  background:var(--navy3);color:var(--cream);border:1px solid var(--line-strong);
+  padding:7px 12px;border-radius:8px;cursor:pointer;display:flex;align-items:center;gap:6px;
+  transition:.15s;white-space:nowrap;
+}
+#editBar button:hover{border-color:var(--teal);color:var(--teal);}
+#editBar button.active{background:var(--teal);color:#052a22;border-color:var(--teal);}
+#editBar button.publicBtn:hover{border-color:var(--violet);color:var(--violet);}
+#editBar .eb-hint{color:var(--grey-dim);font-size:11px;}
+.editable[contenteditable="true"]{
+  outline:1.5px dashed var(--amber);outline-offset:4px;border-radius:4px;cursor:text;
+}
+.editable[contenteditable="true"]:focus{outline:1.5px solid var(--teal);background:rgba(0,230,184,0.07);}
+
+/* ---------- top nav ---------- */
+[id]{scroll-margin-top:88px;}
+.topnav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,17,32,0.9);backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topnav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;}
+.brand{font-family:var(--serif);font-weight:700;font-size:18px;letter-spacing:.01em;}
+.brand span{color:var(--teal);}
+.navlinks{display:flex;gap:20px;font-size:12px;font-weight:700;letter-spacing:.02em;color:var(--grey);}
+.navlinks a{text-decoration:none;padding:4px 2px;border-bottom:2px solid transparent;transition:.15s;cursor:pointer;}
+.navlinks a:hover{color:var(--cream);border-color:var(--teal);}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 36px;position:relative;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:var(--serif);font-size:11.5px;font-weight:700;color:var(--amber);
+  border:1px solid rgba(255,179,0,0.4);background:rgba(255,179,0,0.09);
+  padding:5px 10px;border-radius:20px;margin-bottom:16px;
+}
+.hero h1{max-width:760px;}
+.hero h1 em{font-style:italic;color:var(--teal);}
+.hero-sub{font-size:13px;max-width:600px;color:var(--grey);margin-bottom:24px;}
+.contact-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px;}
+.chip{
+  display:flex;align-items:center;gap:7px;
+  background:var(--navy2);border:1px solid var(--line);
+  padding:8px 13px;border-radius:9px;font-size:12px;font-family:var(--serif);color:var(--grey);
+}
+.chip .icon{width:15px;height:15px;color:var(--teal);}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);}
+.kpi{background:var(--navy2);padding:18px 16px;position:relative;}
+.kpi .cellref{position:absolute;top:8px;left:10px;font-family:var(--serif);font-size:10px;color:var(--grey-dim);}
+.kpi .num{font-family:var(--serif);font-weight:700;font-size:24px;margin-top:12px;}
+.kpi .lbl{font-size:11.5px;color:var(--grey);margin-top:4px;}
+.kpi:nth-child(1) .num{color:var(--teal);}
+.kpi:nth-child(2) .num{color:var(--amber);}
+.kpi:nth-child(3) .num{color:var(--coral);}
+.kpi:nth-child(4) .num{color:var(--violet);}
+@media(max-width:760px){.kpi-grid{grid-template-columns:1fr 1fr;}}
+
+/* ---------- section shell ---------- */
+section{padding:56px 0;}
+.section-head{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:16px;margin-bottom:28px;}
+.section-tag{font-family:var(--serif);font-size:11.5px;font-weight:700;color:var(--teal);letter-spacing:.06em;margin-bottom:6px;display:block;}
+.section-head h2{font-size:22px;}
+.section-head p{max-width:460px;font-size:12.5px;}
+
+/* ---------- kompetensi ---------- */
+.komp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.komp-card{
+  background:var(--navy2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:20px;transition:.18s;
+}
+.komp-card:hover{border-color:var(--line-strong);transform:translateY(-3px);}
+.komp-icon{
+  width:48px;height:48px;border-radius:16px;display:flex;align-items:center;justify-content:center;margin-bottom:14px;
+}
+.komp-card:nth-child(6n+1) .komp-icon{background:rgba(0,230,184,0.16);color:var(--teal);}
+.komp-card:nth-child(6n+2) .komp-icon{background:rgba(255,179,0,0.16);color:var(--amber);}
+.komp-card:nth-child(6n+3) .komp-icon{background:rgba(255,90,95,0.16);color:var(--coral);}
+.komp-card:nth-child(6n+4) .komp-icon{background:rgba(140,124,255,0.16);color:var(--violet);}
+.komp-card:nth-child(6n+5) .komp-icon{background:rgba(0,230,184,0.16);color:var(--teal);}
+.komp-card:nth-child(6n+6) .komp-icon{background:rgba(255,179,0,0.16);color:var(--amber);}
+.komp-card h3{font-size:14px;letter-spacing:0;}
+.komp-card p{font-size:12px;margin:0;}
+@media(max-width:860px){.komp-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.komp-grid{grid-template-columns:1fr;}}
+
+/* ---------- cara kerja ---------- */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;position:relative;}
+.flow-step{padding:0 18px 0 0;position:relative;}
+.flow-step:not(:last-child)::after{
+  content:"";position:absolute;top:26px;right:-2px;width:calc(100% - 44px);height:2px;
+  background:repeating-linear-gradient(90deg,var(--line-strong) 0 6px, transparent 6px 12px);
+}
+.flow-num{
+  width:52px;height:52px;border-radius:18px;border:2px solid var(--teal);color:var(--teal);
+  display:flex;align-items:center;justify-content:center;margin-bottom:16px;position:relative;z-index:2;background:var(--navy);
+}
+.flow-step:nth-child(2) .flow-num{border-color:var(--amber);color:var(--amber);}
+.flow-step:nth-child(3) .flow-num{border-color:var(--coral);color:var(--coral);}
+.flow-step:nth-child(4) .flow-num{border-color:var(--violet);color:var(--violet);}
+.flow-step h3{font-size:14px;letter-spacing:0;margin-bottom:6px;}
+.flow-step p{font-size:12px;}
+.flow-impact{font-family:var(--serif);font-size:11px;font-weight:700;color:var(--cream);background:var(--navy2);border:1px solid var(--line);padding:6px 9px;border-radius:7px;display:inline-block;margin-top:6px;}
+@media(max-width:860px){.flow{grid-template-columns:1fr 1fr;row-gap:34px;}.flow-step:not(:last-child)::after{display:none;}}
+@media(max-width:560px){.flow{grid-template-columns:1fr;}}
+
+/* ---------- proyek / desk cards ---------- */
+.click-hint{
+  display:flex;align-items:center;gap:10px;
+  background:rgba(0,230,184,0.09);border:1px dashed rgba(0,230,184,0.45);
+  color:var(--teal);font-family:var(--serif);font-size:12px;font-weight:700;
+  padding:11px 16px;border-radius:10px;margin-bottom:24px;
+}
+.desk-list{display:flex;flex-direction:column;gap:14px;}
+.desk-card{
+  display:flex;align-items:center;gap:20px;
+  background:var(--navy2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:18px 22px;cursor:pointer;transition:.18s;position:relative;overflow:hidden;
+}
+.desk-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--teal));}
+.desk-card:hover{border-color:var(--line-strong);background:var(--navy3);transform:translateX(4px);}
+.desk-card[draggable="true"]{cursor:grab;}
+.desk-card.dragging{opacity:.4;}
+.desk-drag{color:var(--grey-dim);flex-shrink:0;display:none;}
+body.editmode .desk-drag{display:flex;}
+.desk-tagnum{font-family:var(--serif);font-size:11.5px;font-weight:700;color:var(--accent,var(--teal));border:1px solid var(--line-strong);border-radius:7px;padding:6px 10px;flex-shrink:0;}
+.desk-icon{width:46px;height:46px;border-radius:16px;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,0.06);color:var(--accent,var(--teal));flex-shrink:0;}
+.desk-body{flex:1;min-width:0;}
+.desk-body h3{font-size:16px;letter-spacing:0;margin-bottom:3px;}
+.desk-body p{font-size:12px;margin:0;}
+.desk-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+.desk-meta span{font-family:var(--serif);font-size:10.5px;color:var(--grey-dim);background:rgba(255,255,255,0.04);padding:3px 8px;border-radius:6px;}
+.desk-open{font-family:var(--serif);font-size:12px;font-weight:700;color:var(--accent,var(--teal));display:flex;align-items:center;gap:6px;flex-shrink:0;white-space:nowrap;}
+.desk-open .icon{width:16px;height:16px;}
+
+/* ---------- spotlight project cards (per-project split preview + overview) ---------- */
+.spotlight-list{display:flex;flex-direction:column;gap:22px;}
+.spotlight-card{
+  display:grid;grid-template-columns:1.12fr 1fr;gap:0;
+  background:var(--navy2);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow);cursor:pointer;transition:.18s;position:relative;
+}
+.spotlight-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--accent,var(--teal));z-index:2;}
+.spotlight-card:hover{border-color:var(--line-strong);transform:translateY(-2px);}
+.spotlight-card[draggable="true"]{cursor:grab;}
+.spotlight-card.dragging{opacity:.4;}
+.spot-left{padding:24px 26px;border-right:1px solid var(--line);position:relative;}
+.spot-drag{position:absolute;top:16px;right:16px;color:var(--grey-dim);display:none;}
+body.editmode .spot-drag{display:flex;}
+.spot-badge{display:flex;align-items:center;gap:9px;font-family:var(--serif);font-size:12.5px;font-weight:700;color:var(--cream);margin-bottom:5px;flex-wrap:wrap;}
+.spot-badge .desk-icon{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,0.07);color:var(--accent,var(--teal));flex-shrink:0;}
+.spot-badge .tag{background:var(--accent,var(--teal));color:#052a22;padding:3px 9px;border-radius:10px;font-size:10px;letter-spacing:.03em;}
+.spot-subtitle{font-size:11.5px;color:var(--grey);margin:2px 0 16px;}
+.spot-kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px;}
+.spot-kpi{background:#0B1420;border:1px solid var(--line);border-radius:9px;padding:9px 12px;}
+.spot-kpi .n{font-family:var(--serif);font-weight:700;font-size:16px;color:var(--accent,var(--teal));}
+.spot-kpi .l{font-size:10px;color:var(--grey-dim);margin-top:2px;}
+.spot-bars{display:flex;align-items:flex-end;gap:7px;height:64px;margin-bottom:16px;padding:14px 10px 8px;background:#0B1420;border:1px solid var(--line);border-radius:9px;}
+.spot-bar{flex:1;background:var(--accent,var(--teal));border-radius:3px 3px 0 0;opacity:.85;position:relative;min-height:4px;}
+.spot-bar span{position:absolute;top:-15px;left:50%;transform:translateX(-50%);font-size:8px;color:var(--grey-dim);white-space:nowrap;}
+.spot-tools{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--grey);margin-bottom:16px;}
+.spot-tools .xbadge{width:20px;height:20px;border-radius:6px;background:#1D6F42;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;font-family:var(--serif);}
+.spot-cta{display:inline-flex;align-items:center;gap:8px;background:var(--accent,var(--teal));color:#052a22;font-weight:700;font-size:12.5px;padding:10px 16px;border-radius:9px;border:none;cursor:pointer;font-family:var(--serif);}
+.spot-cta:hover{filter:brightness(1.08);}
+.spot-cta .icon{width:15px;height:15px;}
+.spot-right{background:linear-gradient(160deg,var(--navy3),var(--navy2));padding:24px 26px;}
+.spot-right h4{font-size:12.5px;letter-spacing:.06em;color:var(--cream);margin-bottom:4px;text-transform:uppercase;}
+.spot-meta{font-size:10.5px;color:var(--grey-dim);margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid var(--line);}
+.ov-pill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.04em;padding:3px 10px;border-radius:20px;margin-bottom:7px;}
+.ov-pill.problem{background:rgba(255,90,95,0.18);color:var(--coral);}
+.ov-pill.action{background:rgba(255,179,0,0.18);color:var(--amber);}
+.ov-pill.result{background:rgba(0,230,184,0.18);color:var(--teal);}
+.ov-block{margin-bottom:13px;}
+.ov-block:last-child{margin-bottom:0;}
+.ov-block ul{margin:0;padding-left:16px;}
+.ov-block li{font-size:11.5px;color:var(--grey);margin-bottom:4px;}
+@media(max-width:820px){.spotlight-card{grid-template-columns:1fr;}.spot-left{border-right:none;border-bottom:1px solid var(--line);}}
+
+/* ---------- interactive pivot / dropdown panel (read-only, live recompute) ---------- */
+.pivot-panel{margin:0 26px 18px;background:#0B1420;border:1px solid var(--line);border-radius:10px;padding:16px 18px;}
+.pivot-head{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:11.5px;font-weight:700;color:var(--violet);margin-bottom:12px;}
+.pivot-controls{display:flex;align-items:center;gap:10px;margin-bottom:12px;flex-wrap:wrap;}
+.pivot-controls label{font-size:11px;color:var(--grey);font-family:var(--serif);}
+.pivot-select{
+  font-family:var(--serif);font-size:12px;font-weight:700;color:var(--cream);
+  background:var(--navy2);border:1px solid var(--line-strong);border-radius:8px;padding:7px 10px;
+  cursor:pointer;appearance:none;-webkit-appearance:none;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M6 9l6 6 6-6' fill='none' stroke='%2300E6B8' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+  background-repeat:no-repeat;background-position:right 9px center;background-size:13px;padding-right:28px;
+}
+.pivot-select:focus{outline:1.5px solid var(--teal);}
+table.pivot-out{width:100%;border-collapse:collapse;font-family:var(--serif);font-size:11.5px;}
+table.pivot-out th{text-align:left;font-size:10px;letter-spacing:.03em;color:var(--grey-dim);padding:7px 8px;border-bottom:1px solid var(--line-strong);}
+table.pivot-out td{padding:7px 8px;border-bottom:1px solid var(--line);color:var(--cream);}
+table.pivot-out tr:last-child td{border-bottom:none;}
+.pivot-total{font-size:10.5px;color:var(--grey-dim);margin-top:8px;font-family:var(--serif);}
+.pivot-lockmsg{display:flex;align-items:center;gap:6px;font-size:10px;color:var(--grey-dim);margin-top:10px;}
+
+/* ---------- modal spreadsheet viewer ---------- */
+.modal{position:fixed;inset:0;z-index:300;display:flex;align-items:flex-start;justify-content:center;padding:40px 18px;overflow-y:auto;background:rgba(6,11,18,0.78);backdrop-filter:blur(4px);}
+.modal.hidden{display:none;}
+.modal-content{
+  background:var(--navy2);border:1px solid var(--line-strong);border-radius:16px;
+  width:100%;max-width:980px;box-shadow:var(--shadow);overflow:hidden;
+}
+.modal-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding:24px 26px 16px;border-bottom:1px solid var(--line);}
+.modal-head .tag{font-family:var(--serif);font-size:11px;font-weight:700;color:var(--accent,var(--teal));border:1px solid var(--line-strong);padding:3px 9px;border-radius:6px;}
+.modal-head h3{font-size:18px;margin-top:8px;letter-spacing:0;}
+.modal-head p{font-size:12px;margin:0;}
+.closeBtn{background:var(--navy3);border:1px solid var(--line-strong);color:var(--cream);width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
+.closeBtn:hover{border-color:var(--coral);color:var(--coral);}
+.modal-meta{padding:13px 26px;font-family:var(--serif);font-size:12px;color:var(--grey);border-bottom:1px solid var(--line);background:rgba(255,255,255,0.02);}
+.par-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:1px;background:var(--line);border-bottom:1px solid var(--line);}
+.par{background:var(--navy2);padding:16px 18px;}
+.par h4{font-size:11.5px;letter-spacing:.06em;margin-bottom:8px;}
+.par.problem h4{color:var(--coral);}
+.par.action h4{color:var(--amber);}
+.par.result h4{color:var(--teal);}
+.par p{font-size:12px;margin:0;color:var(--grey);}
+@media(max-width:760px){.par-grid{grid-template-columns:1fr;}}
+
+.sheet-viewer{padding:20px 26px 8px;}
+.sheet-instructions{
+  display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:11.5px;color:var(--grey-dim);margin-bottom:12px;
+}
+.sheet-table-wrap{
+  border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:420px;background:#0B1420;
+}
+table.xsheet{border-collapse:collapse;font-family:var(--serif);font-size:11.5px;min-width:100%;}
+table.xsheet td{border:1px solid rgba(248,244,233,0.08);padding:5px 9px;white-space:nowrap;color:var(--cream);}
+table.xsheet tr.colhdr td{
+  background:#0B1420;color:var(--grey-dim);text-align:center;font-size:10px;position:sticky;top:0;z-index:2;border-bottom:1px solid var(--line-strong);
+}
+table.xsheet td.rowhdr{background:#0B1420;color:var(--grey-dim);text-align:center;position:sticky;left:0;z-index:1;font-size:10px;border-right:1px solid var(--line-strong);}
+table.xsheet td.corner{position:sticky;left:0;top:0;z-index:3;background:#0B1420;}
+.sheet-tabs{display:flex;gap:4px;flex-wrap:wrap;padding:12px 0 20px;border-top:1px solid var(--line);margin-top:14px;}
+.sheet-tab{
+  font-family:var(--serif);font-size:11.5px;font-weight:700;color:var(--grey);
+  background:var(--navy3);border:1px solid var(--line);border-bottom:none;
+  padding:8px 14px;border-radius:8px 8px 0 0;cursor:pointer;transition:.15s;
+}
+.sheet-tab:hover{color:var(--cream);}
+.sheet-tab.active{background:var(--accent,var(--teal));color:#052a22;border-color:var(--accent,var(--teal));font-weight:700;}
+
+.dampak-table{padding:6px 26px 26px;}
+.dampak-table h4{font-size:12.5px;letter-spacing:.04em;color:var(--violet);margin-bottom:12px;}
+.dampak-table table{width:100%;border-collapse:collapse;font-size:12px;}
+.dampak-table th{
+  text-align:left;font-family:var(--serif);font-size:10.5px;font-weight:700;color:var(--grey-dim);
+  letter-spacing:.03em;padding:8px 10px;border-bottom:1px solid var(--line-strong);
+}
+.dampak-table td{padding:10px 10px;border-bottom:1px solid var(--line);color:var(--grey);vertical-align:top;font-size:12px;}
+.dampak-table td:first-child{color:var(--cream);font-family:var(--serif);font-size:12px;font-weight:700;}
+
+/* ---------- ringkasan dampak ---------- */
+.dampak-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.dampak-group{background:var(--navy2);border:1px solid var(--line);border-radius:var(--radius);padding:20px;}
+.dampak-group h4{font-size:14px;letter-spacing:.02em;color:var(--accent,var(--teal));margin-bottom:14px;}
+.dampak-group .stat{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;}
+.dampak-group .stat .num{font-family:var(--serif);font-weight:700;font-size:20px;color:var(--cream);min-width:56px;}
+.dampak-group .stat .lbl{font-size:11.5px;color:var(--grey);}
+@media(max-width:860px){.dampak-grid{grid-template-columns:1fr;}}
+
+/* ---------- footer ---------- */
+footer{padding:56px 0 40px;border-top:1px solid var(--line);}
+.foot-grid{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:26px;}
+footer h2{font-size:24px;max-width:520px;}
+.foot-contact{display:flex;flex-direction:column;gap:10px;}
+.foot-note{margin-top:32px;font-size:11px;color:var(--grey-dim);font-family:var(--serif);border-top:1px solid var(--line);padding-top:16px;}
+
+@media(max-width:640px){
+  .navlinks{display:none;}
+  section{padding:44px 0;}
+  .modal{padding:14px;}
+  .modal-head,.modal-meta,.sheet-viewer,.dampak-table{padding-left:18px;padding-right:18px;}
+  #editBar{flex-direction:column;align-items:flex-start;gap:6px;padding:10px 14px;}
+  #ebHost{display:none;}
+}
+</style>
+</head>
+<body>
+<div id="portfolioRoot">
+
+<nav class="topnav" style="top: 95.5208px;">
+  <div class="wrap">
+    <div class="brand">ROKHMATUL <span>ILMI</span></div>
+    <div class="navlinks">
+      <a href="#kompetensi">Kompetensi</a>
+      <a href="#carakerja">Cara Kerja</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#dampak">Dampak</a>
+      <a href="#kontak">Kontak</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="hero-eyebrow mono">◆ PORTOFOLIO KERJA — ADMINISTRASI &amp; GUDANG</div>
+  <h1 class=""><em>BIDANG administrasi (Produksi, gudang, penjualan dll)</em></h1>
+  <p class="hero-sub">Staf administrasi dengan pengalaman lebih dari dua tahun pada pencatatan kartu stok, verifikasi dokumen barang, rekonsiliasi rumus Excel, dan pelaporan operasional di lingkungan ritel, akademik, dan konstruksi. Klik salah satu proyek di bawah untuk membuka spreadsheet kerjanya secara langsung.</p>
+  <div class="contact-row">
+    <div class="chip"><span class="icon-slot"><svg class="icon" id="ic-phone" viewBox="0 0 24 24"><path d="M4.5 3.5h3.6l1.6 4.6-2.3 1.8a13 13 0 0 0 6.7 6.7l1.8-2.3 4.6 1.6v3.6c0 1-.9 1.8-1.9 1.7A16.8 16.8 0 0 1 2.8 5.4c-.1-1 .7-1.9 1.7-1.9z"></path></svg></span><span class="">+62 812-3483-8463</span></div>
+    <div class="chip"><span class="icon-slot"><svg class="icon" id="ic-mail" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"></rect><path d="M3 6l9 7 9-7"></path></svg></span><span class="">rokhmatulilmi7@gmail.com</span></div>
+    <div class="chip"><span class="icon-slot"><svg class="icon" id="ic-pin" viewBox="0 0 24 24"><path d="M12 21.5S4.5 14.8 4.5 9.7a7.5 7.5 0 0 1 15 0c0 5.1-7.5 11.8-7.5 11.8z"></path><circle cx="12" cy="9.7" r="2.6"></circle></svg></span><span class="">Pasuruan, Jawa Timur — bersedia relokasi</span></div>
+  </div>
+
+  <div class="kpi-grid">
+    <div class="kpi"><span class="cellref mono">B2</span><div class="num mono">2+</div><div class="lbl">Tahun pengalaman administrasi &amp; gudang</div></div>
+    <div class="kpi"><span class="cellref mono">D2</span><div class="num mono">95%</div><div class="lbl">Mempertahankan akurasi pencatatan kartu stok diatas 95%</div></div>
+    <div class="kpi"><span class="cellref mono">F2</span><div class="num mono">&lt;2%</div><div class="lbl">Rata-rata selisih stok bulanan</div></div>
+    <div class="kpi"><span class="cellref mono">H2</span><div class="num mono">3</div><div class="lbl">Sistem spreadsheet gudang dibangun</div></div>
+  </div>
+</header>
+
+<section id="kompetensi">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-tag mono">01 — KEAHLIAN</span>
+        <h2 class="">Kompetensi Utama</h2>
+      </div>
+      <p class="">Enam kompetensi inti yang saya pakai berulang di setiap desk administrasi &amp; gudang sebagai kebiasaan kerja harian.</p>
+    </div>
+    <div class="komp-grid" id="kompGrid"><div class="komp-card"><div class="komp-icon"><span class="icon-slot" data-icon="clipboard"><svg class="icon " viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17.5" rx="2"></rect><rect x="8.3" y="1.7" width="7.4" height="3" rx="1"></rect><path d="M8 11.5h8M8 15.5h8M8 7.5h4"></path></svg></span></div><h3 class="">Pencatatan Kartu Stok</h3><p class="" spellcheck="false">Barang masuk/keluar dengan VLOOKUP &amp; HLOOKUP, sistem FIFO/LIFO, tanpa hitung manual per baris.</p></div><div class="komp-card"><div class="komp-icon"><span class="icon-slot" data-icon="filecheck"><svg class="icon " viewBox="0 0 24 24"><path d="M6.2 2.2h9l5 5v14.6H6.2z"></path><path d="M15.2 2.2v5h5"></path><path d="M9.2 14.2l2 2 4.2-4.2"></path></svg></span></div><h3 class="">Verifikasi Dokumen Barang</h3><p class="">Mencocokkan data fisik dengan surat jalan, PO, dan delivery order sebelum barang dinyatakan sah.</p></div><div class="komp-card"><div class="komp-icon"><span class="icon-slot" data-icon="chart"><svg class="icon " viewBox="0 0 24 24"><path d="M4.5 20V11M10.5 20V4.5M16.5 20v-6.5M22 20H2"></path></svg></span></div><h3 class="">Rekonsiliasi &amp; Rumus Excel</h3><p class="">SUMIFS, COUNTIFS, INDEX/MATCH untuk deteksi selisih otomatis, tanpa tally manual satu-satu.</p></div><div class="komp-card"><div class="komp-icon"><span class="icon-slot" data-icon="target"><svg class="icon " viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="5"></circle><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"></circle></svg></span></div><h3 class="">Audit Fisik &amp; Analisis Pareto</h3><p class="">Stock opname berkala, ambang selisih otomatis &lt;2%, prioritas 80/20 pada kategori bervolume tinggi.</p></div><div class="komp-card"><div class="komp-icon"><span class="icon-slot" data-icon="calendar"><svg class="icon " viewBox="0 0 24 24"><rect x="3" y="4.2" width="18" height="16.8" rx="2"></rect><path d="M3 9.2h18M8 2v4.4M16 2v4.4"></path><path d="M8 14.2l2.4 2.4L16 11"></path></svg></span></div><h3 class="">Administrasi &amp; Penjadwalan</h3><p class="">Rekap data kehadiran dan booking fasilitas terjadwal secara akurat dan tepat waktu.</p></div><div class="komp-card"><div class="komp-icon"><span class="icon-slot" data-icon="users"><svg class="icon " viewBox="0 0 24 24"><circle cx="8.2" cy="7.8" r="3"></circle><path d="M2 20.2c0-3.6 2.6-6.2 6.2-6.2s6.2 2.6 6.2 6.2"></path><circle cx="17" cy="8.8" r="2.4"></circle><path d="M14.8 20.2c0-2.9 1.8-5.1 4-5.7"></path></svg></span></div><h3 class="">Koordinasi Tim Operasional</h3><p class="">Berkoordinasi dengan tim gudang, penjualan, dan pemasok agar data dan fisik barang selalu sinkron.</p></div></div>
+  </div>
+</section>
+
+<section id="carakerja" style="background:var(--navy2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-tag mono">02 — METODE</span>
+        <h2 class="">Cara Kerja</h2>
+      </div>
+      <p class="">Satu metode yang sama saya terapkan di setiap desk, dari toko, laboratorium, hingga simulasi gudang konstruksi.</p>
+    </div>
+    <div class="flow" id="flowGrid"><div class="flow-step"><div class="flow-num"><span class="icon-slot" data-icon="box"><svg class="icon " viewBox="0 0 24 24"><path d="M3 7.5l9-4 9 4-9 4-9-4z"></path><path d="M3 7.5v9l9 4 9-4v-9"></path><path d="M12 11.5v9"></path></svg></span></div><h3 class="">Terima &amp; Klasifikasi</h3><p class="">Barang masuk dicatat per transaksi dan diklasifikasikan agar sumber data bersih sejak awal.</p><span class="flow-impact">DAMPAK: Mengurangi pencarian ulang saat rekap</span></div><div class="flow-step"><div class="flow-num"><span class="icon-slot" data-icon="chart"><svg class="icon " viewBox="0 0 24 24"><path d="M4.5 20V11M10.5 20V4.5M16.5 20v-6.5M22 20H2"></path></svg></span></div><h3 class="">Rekonsiliasi Rumus Otomatis</h3><p class="">VLOOKUP/HLOOKUP/INDEX MATCH menautkan antar-sheet; SUMIFS &amp; COUNTIFS menghitung status cocok/selisih otomatis.</p><span class="flow-impact">DAMPAK: Menghilangkan pencocokan manual antar-sheet</span></div><div class="flow-step"><div class="flow-num"><span class="icon-slot" data-icon="shield"><svg class="icon " viewBox="0 0 24 24"><path d="M12 2.3l7.7 2.8v5.6c0 5-3.2 8.2-7.7 9.9-4.5-1.7-7.7-4.9-7.7-9.9V5.1z"></path><path d="M8.7 12l2.2 2.2 4.4-4.4"></path></svg></span></div><h3 class="">Audit Fisik &amp; Pareto</h3><p class="">Stock opname berkala dibandingkan otomatis dengan sistem; kategori volume tertinggi diprioritaskan.</p><span class="flow-impact">DAMPAK: Selisih &amp; prioritas terlihat dalam hitungan detik</span></div><div class="flow-step"><div class="flow-num"><span class="icon-slot" data-icon="sheet"><svg class="icon " viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="17" rx="2"></rect><path d="M3 9.2h18M3 15h18M9 3.5v17M15 3.5v17"></path></svg></span></div><h3 class="">Dashboard &amp; Pelaporan</h3><p class="">KPI tertaut langsung ke sheet sumber sehingga siap dibaca kapan pun tanpa rekap ulang manual.</p><span class="flow-impact">DAMPAK: Mempercepat keputusan saat atasan minta data</span></div></div>
+  </div>
+</section>
+
+<section id="proyek">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-tag mono">03 — BUKTI KERJA</span>
+        <h2 class="">Proyek per Desk</h2>
+      </div>
+      <p class="">Tiga sistem spreadsheet yang saya bangun end-to-end. Setiap kartu memuat ringkasan hasil kerja di kiri &amp; Problem–Action–Result di kanan, persis data &amp; format warna asli dari file kerja saya.</p>
+    </div>
+    <div class="click-hint">
+      <svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;"><path d="M9 3v10M9 13l-3-3M9 13l3-3"></path><rect x="4" y="15" width="16" height="6" rx="2"></rect></svg>
+      <span>Klik tombol <strong>"Selengkapnya — Lihat di sini"</strong> (atau kartu proyeknya) untuk membuka spreadsheet interaktifnya — pilih sheet lewat tab, dan coba dropdown ringkasan pivot yang menghitung ulang secara real-time. Tampilan hanya untuk dilihat &amp; difilter, datanya tidak bisa diketik ulang oleh pengunjung.</span>
+    </div>
+    <div class="spotlight-list desk-list" id="deskList">
+
+<div class="spotlight-card desk-card" style="--accent:var(--teal)" data-key="pakdjel" data-idx="0">
+  <span class="spot-drag desk-drag" title="Seret untuk urutkan"><svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;"><circle cx="8" cy="6" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="8" cy="12" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="8" cy="18" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="16" cy="6" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="16" cy="12" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="16" cy="18" r="1.1" fill="currentColor" stroke="none"></circle></svg></span>
+  <div class="spot-left">
+    <div class="spot-badge mono">
+      <span class="desk-icon"><span class="icon-slot" data-icon="box"><svg class="icon " viewBox="0 0 24 24"><path d="M3 7.5l9-4 9 4-9 4-9-4z"></path><path d="M3 7.5v9l9 4 9-4v-9"></path><path d="M12 11.5v9"></path></svg></span></span>
+      <span class="spot-title">#Desk 01 - Toko Retail (UMKM)</span>
+      <span class="tag">DESK 01</span>
+    </div>
+    <p class="spot-subtitle">Admin Penjualan &amp; Kontrol Stok - sistem kartu stok &amp; rekonsiliasi transaksi harian</p>
+    <div class="spot-kpis">
+      <div class="spot-kpi"><div class="n">95%</div><div class="l">Akurasi Pencatatan</div></div>
+      <div class="spot-kpi"><div class="n">&lt;2%</div><div class="l">Selisih Stok Bulanan</div></div>
+      <div class="spot-kpi"><div class="n">30/hari</div><div class="l">Transaksi Terverifikasi</div></div>
+      <div class="spot-kpi"><div class="n">25%</div><div class="l">Efisiensi Laporan</div></div>
+    </div>
+    <div class="spot-bars" title="Kontribusi nilai penjualan per kategori barang (Analisis Pareto)">
+      <div class="spot-bar" style="height:100%"><span>Sembako</span></div>
+      <div class="spot-bar" style="height:55%"><span>Rokok</span></div>
+      <div class="spot-bar" style="height:27%"><span>KRT</span></div>
+      <div class="spot-bar" style="height:13%"><span>ATK</span></div>
+      <div class="spot-bar" style="height:9%"><span>Snack</span></div>
+    </div>
+    <div class="spot-tools mono"><span class="xbadge">X</span><span class="spot-tools-text">Microsoft Excel - VLOOKUP, SUMIFS, COUNTIF, Conditional Formatting</span></div>
+    <button type="button" class="spot-cta">Selengkapnya — Lihat di sini<svg class="icon" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></button>
+  </div>
+  <div class="spot-right">
+    <h4>Project Overview</h4>
+    <div class="spot-meta spot-period-text">Tools: Microsoft Excel (Pivot, Rumus, Conditional Format) &nbsp;|&nbsp; Dataset: Log Transaksi &amp; Stok Toko Retail &nbsp;|&nbsp; Periode: Agu 2025 – Jun 2026</div>
+    <div class="ov-block">
+      <span class="ov-pill problem">Problem</span>
+      <ul>
+        <li class="">Pencatatan barang masuk/keluar dicocokkan manual setiap hari, rawan selisih.</li>
+        <li class="">Belum ada sistem FIFO terstruktur untuk menelusuri sumber selisih stok.</li>
+        <li class="">Rata-rata 30 transaksi/hari sulit direkap tanpa alat bantu otomatis.</li>
+      </ul>
+    </div>
+    <div class="ov-block">
+      <span class="ov-pill action">Action</span>
+      <ul>
+        <li class="">Membangun log transaksi harian dengan status rekonsiliasi otomatis (VLOOKUP + SUMIFS).</li>
+        <li class="">Audit stok fisik dua mingguan berbasis FIFO dengan selisih terhitung otomatis.</li>
+        <li class="">Analisis Pareto 80/20 untuk memprioritaskan kategori barang volume tertinggi.</li>
+      </ul>
+    </div>
+    <div class="ov-block">
+      <span class="ov-pill result">Result</span>
+      <ul>
+        <li class="">95% akurasi pencatatan kartu stok harian.</li>
+        <li class="">Selisih stok bulanan ditekan di bawah 2%.</li>
+        <li class="">Waktu penyusunan laporan lebih efisien 25%.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="spotlight-card desk-card" style="--accent:var(--amber)" data-key="labitats" data-idx="1">
+  <span class="spot-drag desk-drag" title="Seret untuk urutkan"><svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;"><circle cx="8" cy="6" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="8" cy="12" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="8" cy="18" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="16" cy="6" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="16" cy="12" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="16" cy="18" r="1.1" fill="currentColor" stroke="none"></circle></svg></span>
+  <div class="spot-left">
+    <div class="spot-badge mono">
+      <span class="desk-icon"><span class="icon-slot" data-icon="calendar"><svg class="icon " viewBox="0 0 24 24"><rect x="3" y="4.2" width="18" height="16.8" rx="2"></rect><path d="M3 9.2h18M8 2v4.4M16 2v4.4"></path><path d="M8 14.2l2.4 2.4L16 11"></path></svg></span></span>
+      <span class="spot-title">#Desk 02 - Laboratorium Kampus</span>
+      <span class="tag">DESK 02</span>
+    </div>
+    <p class="spot-subtitle">Administrasi &amp; Booking Fasilitas - verifikasi dokumen serah-terima &amp; jadwal otomatis</p>
+    <div class="spot-kpis">
+      <div class="spot-kpi"><div class="n">34</div><div class="l">Pengguna / Sesi</div></div>
+      <div class="spot-kpi"><div class="n">83%</div><div class="l">Sesi Capai Target FCR</div></div>
+      <div class="spot-kpi"><div class="n">20%</div><div class="l">Efisiensi Proses</div></div>
+      <div class="spot-kpi"><div class="n">4</div><div class="l">Asisten Dikoordinasikan</div></div>
+    </div>
+    <div class="spot-bars" title="Persentase slot terisi per asisten lab">
+      <div class="spot-bar" style="height:50%"><span>Lab 1</span></div>
+      <div class="spot-bar" style="height:100%"><span>Lab 2</span></div>
+      <div class="spot-bar" style="height:100%"><span>Lab 3</span></div>
+      <div class="spot-bar" style="height:67%"><span>Lab 4</span></div>
+    </div>
+    <div class="spot-tools mono"><span class="xbadge">X</span><span class="spot-tools-text">Microsoft Excel - COUNTIFS, IFERROR, IF, AVERAGE</span></div>
+    <button type="button" class="spot-cta">Selengkapnya — Lihat di sini<svg class="icon" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></button>
+  </div>
+  <div class="spot-right">
+    <h4>Project Overview</h4>
+    <div class="spot-meta spot-period-text">Tools: Microsoft Excel (Dashboard, Rumus Logika) &nbsp;|&nbsp; Dataset: Jadwal &amp; Serah Terima Fasilitas Lab &nbsp;|&nbsp; Periode: Agu 2024 – Mei 2025</div>
+    <div class="ov-block">
+      <span class="ov-pill problem">Problem</span>
+      <ul>
+        <li class="">Penerimaan &amp; pengembalian aset dicek manual untuk 50+ pengguna per sesi.</li>
+        <li class="">Jadwal booking fasilitas rawan slot bentrok tanpa sistem terpusat.</li>
+        <li class="">Waktu proses dokumen serah-terima tidak terukur.</li>
+      </ul>
+    </div>
+    <div class="ov-block">
+      <span class="ov-pill action">Action</span>
+      <ul>
+        <li class="">Menyusun dashboard status slot otomatis per asisten lab (COUNTIFS).</li>
+        <li class="">Verifikasi dokumen serah-terima dengan penanda FCR otomatis (IF).</li>
+        <li class="">Rekap waktu proses harian &amp; mingguan otomatis (AVERAGE, IFERROR).</li>
+      </ul>
+    </div>
+    <div class="ov-block">
+      <span class="ov-pill result">Result</span>
+      <ul>
+        <li class="">Rata-rata 34 pengguna terlayani per sesi.</li>
+        <li class="">83% sesi mencapai target verifikasi di bawah 15 menit.</li>
+        <li class="">Efisiensi waktu proses administrasi meningkat 20%.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="spotlight-card desk-card" style="--accent:var(--coral)" data-key="kip" data-idx="2">
+  <span class="spot-drag desk-drag" title="Seret untuk urutkan"><svg class="icon" viewBox="0 0 24 24" style="width:18px;height:18px;"><circle cx="8" cy="6" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="8" cy="12" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="8" cy="18" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="16" cy="6" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="16" cy="12" r="1.1" fill="currentColor" stroke="none"></circle><circle cx="16" cy="18" r="1.1" fill="currentColor" stroke="none"></circle></svg></span>
+  <div class="spot-left"><grammarly-extension data-grammarly-shadow-root="true" class="dnXmp" style="visibility: visible !important; position: absolute; top: 0px; left: 0px; pointer-events: none; margin: 0px; border: 0px; --rem: 16;"></grammarly-extension><grammarly-extension data-grammarly-shadow-root="true" class="dnXmp" style="visibility: visible !important; position: absolute; top: 0px; left: 0px; pointer-events: none; margin: 0px; border: 0px; --rem: 16;"></grammarly-extension>
+    <div class="spot-badge mono">
+      <span class="desk-icon"><span class="icon-slot" data-icon="truck"><svg class="icon " viewBox="0 0 24 24"><rect x="1.5" y="7" width="12.5" height="9.5" rx="1"></rect><path d="M14 10.5h4.2l3.3 3.3v2.7h-7.5z"></path><circle cx="5.5" cy="18.5" r="1.7"></circle><circle cx="17" cy="18.5" r="1.7"></circle></svg></span></span>
+      <span class="spot-title">#Desk 03 - Simulasi Logistik Konstruksi</span>
+      <span class="tag">DESK 03</span>
+    </div>
+    <p class="spot-subtitle" spellcheck="false">Latihan Mandiri - sistem inventaris multi-sheet end-to-end (master data, surat jalan, cross-check)</p>
+    <div class="spot-kpis">
+      <div class="spot-kpi"><div class="n">90%</div><div class="l">Akurasi Stok Mingguan</div></div>
+      <div class="spot-kpi"><div class="n">100%</div><div class="l">Formula Bebas Error</div></div>
+      <div class="spot-kpi"><div class="n">8</div><div class="l">Sheet Saling Tertaut</div></div>
+      <div class="spot-kpi"><div class="n">10+</div><div class="l">Item Material Dikelola</div></div>
+    </div>
+    <div class="spot-bars" title="Nilai stok per jenis material (Rp, relatif)">
+      <div class="spot-bar" style="height:63%"><span>Besi10</span></div>
+      <div class="spot-bar" style="height:68%"><span>Besi12</span></div>
+      <div class="spot-bar" style="height:100%"><span>Semen</span></div>
+      <div class="spot-bar" style="height:35%"><span>Triplek</span></div>
+      <div class="spot-bar" style="height:71%"><span>Cat</span></div>
+    </div>
+    <div class="spot-tools mono"><span class="xbadge">X</span><span class="spot-tools-text">Microsoft Excel - SUMPRODUCT, COUNTIFS, SUMIF, IFERROR, IF bertingkat</span></div>
+    <button type="button" class="spot-cta">Selengkapnya — Lihat di sini<svg class="icon" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></button>
+  <superhuman-go-underlines data-grammarly-shadow-root="true" class="dnXmp" style="visibility: visible !important; display: contents; --rem: 16;"></superhuman-go-underlines></div>
+  <div class="spot-right">
+    <h4>Project Overview</h4>
+    <div class="spot-meta spot-period-text">Tools: Microsoft Excel (Multi-Sheet, Dashboard KPI) &nbsp;|&nbsp; Dataset: Master Inventaris &amp; Log Gudang Konstruksi &nbsp;|&nbsp; Periode: Latihan mandiri di luar jam kerja</div>
+    <div class="ov-block">
+      <span class="ov-pill problem">Problem</span>
+      <ul>
+        <li class="">Ingin membuktikan kemampuan membangun sistem gudang end-to-end.</li>
+        <li class="">Master data, log masuk/keluar, surat jalan, dan cross-check belum saling terhubung.</li>
+        <li class="">Risiko laporan salah tanpa sistem alert stok otomatis.</li>
+      </ul>
+    </div>
+    <div class="ov-block">
+      <span class="ov-pill action">Action</span>
+      <ul>
+        <li class="">Membangun 8 sheet saling tertaut (master, referensi, masuk, keluar, surat jalan, cross-check).</li>
+        <li class="">Rumus IFERROR &amp; IF bertingkat untuk status stok (Tersedia/Menipis/Habis) otomatis.</li>
+        <li class="">Audit mandiri atas rumus yang ada untuk menemukan &amp; memperbaiki bug sebelum dipakai.</li>
+      </ul>
+    </div>
+    <div class="ov-block">
+      <span class="ov-pill result">Result</span>
+      <ul>
+        <li class="">Dashboard KPI &amp; cross-check 100% bebas error pada re-kalkulasi.</li>
+        <li class="">Akurasi stok fisik mingguan 90%.</li>
+        <li class="">Mencegah potensi laporan gudang yang salah.</li>
+      </ul>
+    </div>
+  </div>
+<grammarly-extension-vbars data-grammarly-shadow-root="true" class="dnXmp" style="visibility: visible !important; display: contents; --rem: 16;"></grammarly-extension-vbars></div>
+
+</div>
+  </div>
+</section>
+
+<section id="dampak" style="background:var(--navy2);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-tag mono">04 — HASIL TERUKUR</span>
+        <h2 class="">Ringkasan Dampak</h2>
+      </div>
+      <p class="">Angka hasil kerja dari ketiga sistem administrasi &amp; gudang yang saya bangun.</p>
+    </div>
+    <div class="dampak-grid" id="dampakGrid"><div class="dampak-group" style="--accent:var(--teal)"><h4 class="">Toko Retail (UMKM)</h4><div class="stat"><span class="num mono">95%</span><span class="lbl">Akurasi pencatatan kartu stok harian</span></div><div class="stat"><span class="num mono">&lt;2%</span><span class="lbl">Rata-rata selisih stok bulanan</span></div><div class="stat"><span class="num mono">25%</span><span class="lbl">Efisiensi waktu penyusunan laporan</span></div></div><div class="dampak-group" style="--accent:var(--amber)"><h4 class="">Laboratorium Kampus</h4><div class="stat"><span class="num mono">34</span><span class="lbl">Pengguna dilayani rata-rata per sesi</span></div><div class="stat"><span class="num mono">83%</span><span class="lbl">Sesi capai target verifikasi &lt;15 menit</span></div><div class="stat"><span class="num mono">20%</span><span class="lbl">Efisiensi waktu proses administrasi</span></div></div><div class="dampak-group" style="--accent:var(--coral)"><h4 class="">Simulasi Logistik</h4><div class="stat"><span class="num mono">90%</span><span class="lbl">Akurasi cross-check stok fisik mingguan</span></div><div class="stat"><span class="num mono">100%</span><span class="lbl">Formula bebas error pada re-kalkulasi</span></div><div class="stat"><span class="num mono">0%</span><span class="lbl">Kesalahan pada rekap terverifikasi</span></div></div></div>
+  </div>
+</section>
+
+<footer id="kontak">
+  <div class="wrap">
+    <div class="foot-grid">
+      <h2 class="">Siap berkontribusi untuk posisi administrasi (Produksi, gudang, admin penjualan DLL) berikutnya.</h2>
+      <div class="foot-contact mono">
+        <div class="chip"><span class="icon-slot"><svg class="icon" id="ic-phone2" viewBox="0 0 24 24"><path d="M4.5 3.5h3.6l1.6 4.6-2.3 1.8a13 13 0 0 0 6.7 6.7l1.8-2.3 4.6 1.6v3.6c0 1-.9 1.8-1.9 1.7A16.8 16.8 0 0 1 2.8 5.4c-.1-1 .7-1.9 1.7-1.9z"></path></svg></span><span class="">+62 812-3483-8463</span></div>
+        <div class="chip"><span class="icon-slot"><svg class="icon" id="ic-mail2" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="2"></rect><path d="M3 6l9 7 9-7"></path></svg></span><span class="">rokhmatulilmi7@gmail.com</span></div>
+      </div>
+    </div>
+    <div class="foot-note">Semua data pada spreadsheet interaktif di halaman ini adalah hasil kerja &amp; latihan mandiri sendiri; nama pihak eksternal digeneralisasi. © Rokhmatul Ilmi.</div>
+  </div>
+</footer>
+
+<div class="modal hidden" id="sheetModal">
+  <div class="modal-content" id="modalContent" style="--accent: var(--coral);"></div>
+</div>
+</div>
+<script id="portfolioScript">
+/* ============================================================
+   ICON LIBRARY — small inline SVG path sets, cycled in edit mode
+   ============================================================ */
+const ICONS = {
+  box: '<path d="M3 7.5l9-4 9 4-9 4-9-4z"/><path d="M3 7.5v9l9 4 9-4v-9"/><path d="M12 11.5v9"/>',
+  truck: '<rect x="1.5" y="7" width="12.5" height="9.5" rx="1"/><path d="M14 10.5h4.2l3.3 3.3v2.7h-7.5z"/><circle cx="5.5" cy="18.5" r="1.7"/><circle cx="17" cy="18.5" r="1.7"/>',
+  clipboard: '<rect x="5" y="3.5" width="14" height="17.5" rx="2"/><rect x="8.3" y="1.7" width="7.4" height="3" rx="1"/><path d="M8 11.5h8M8 15.5h8M8 7.5h4"/>',
+  chart: '<path d="M4.5 20V11M10.5 20V4.5M16.5 20v-6.5M22 20H2"/>',
+  shield: '<path d="M12 2.3l7.7 2.8v5.6c0 5-3.2 8.2-7.7 9.9-4.5-1.7-7.7-4.9-7.7-9.9V5.1z"/><path d="M8.7 12l2.2 2.2 4.4-4.4"/>',
+  users: '<circle cx="8.2" cy="7.8" r="3"/><path d="M2 20.2c0-3.6 2.6-6.2 6.2-6.2s6.2 2.6 6.2 6.2"/><circle cx="17" cy="8.8" r="2.4"/><path d="M14.8 20.2c0-2.9 1.8-5.1 4-5.7"/>',
+  calendar: '<rect x="3" y="4.2" width="18" height="16.8" rx="2"/><path d="M3 9.2h18M8 2v4.4M16 2v4.4"/><path d="M8 14.2l2.4 2.4L16 11"/>',
+  database: '<ellipse cx="12" cy="5.2" rx="8" ry="2.8"/><path d="M4 5.2v13.6c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8V5.2"/><path d="M4 12c0 1.5 3.6 2.8 8 2.8s8-1.3 8-2.8"/>',
+  layers: '<path d="M12 2.2l9.2 5-9.2 5-9.2-5z"/><path d="M2.8 12.2l9.2 5 9.2-5"/><path d="M2.8 17.2l9.2 5 9.2-5"/>',
+  target: '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.1" fill="currentColor" stroke="none"/>',
+  flag: '<path d="M5.2 21.5V3.5"/><path d="M5.2 4.2h13.4l-3.2 4.1 3.2 4.1H5.2"/>',
+  filecheck: '<path d="M6.2 2.2h9l5 5v14.6H6.2z"/><path d="M15.2 2.2v5h5"/><path d="M9.2 14.2l2 2 4.2-4.2"/>',
+  search: '<circle cx="10.3" cy="10.3" r="6.8"/><path d="M21 21l-5.2-5.2"/><path d="M7.3 10.3l2 2 3.7-3.7"/>',
+  edit: '<path d="M4 20l.9-4.9L15.6 4.4l4 4L9 19.1l-5 .9z"/>',
+  download: '<path d="M12 3v12.4"/><path d="M6.7 10.7l5.3 5.3 5.3-5.3"/><path d="M4 21h16"/>',
+  grip: '<circle cx="8" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="8" cy="18" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="6" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="12" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="18" r="1.1" fill="currentColor" stroke="none"/>',
+  close: '<path d="M6 6l12 12M18 6L6 18"/>',
+  sheet: '<rect x="3" y="3.5" width="18" height="17" rx="2"/><path d="M3 9.2h18M3 15h18M9 3.5v17M15 3.5v17"/>',
+  phone: '<path d="M4.5 3.5h3.6l1.6 4.6-2.3 1.8a13 13 0 0 0 6.7 6.7l1.8-2.3 4.6 1.6v3.6c0 1-.9 1.8-1.9 1.7A16.8 16.8 0 0 1 2.8 5.4c-.1-1 .7-1.9 1.7-1.9z"/>',
+  mail: '<rect x="2.5" y="4.5" width="19" height="15" rx="2"/><path d="M3 6l9 7 9-7"/>',
+  pin: '<path d="M12 21.5S4.5 14.8 4.5 9.7a7.5 7.5 0 0 1 15 0c0 5.1-7.5 11.8-7.5 11.8z"/><circle cx="12" cy="9.7" r="2.6"/>',
+  hand: '<path d="M9 3v10M9 13l-3-3M9 13l3-3"/><rect x="4" y="15" width="16" height="6" rx="2"/>',
+  alert: '<path d="M12 3.2l10 17.6H2z"/><path d="M12 9.5v5.6"/><circle cx="12" cy="18" r="0.7" fill="currentColor" stroke="none"/>'
+};
+const ICON_POOL = ['box','truck','clipboard','chart','shield','users','calendar','database','layers','target','flag','filecheck','search','sheet','alert'];
+
+function svgIcon(key){ return ICONS[key] || ICONS.box; }
+function paintStatic(){
+  document.getElementById('ic-phone').innerHTML = svgIcon('phone');
+  document.getElementById('ic-mail').innerHTML = svgIcon('mail');
+  document.getElementById('ic-pin').innerHTML = svgIcon('pin');
+  document.getElementById('ic-phone2').innerHTML = svgIcon('phone');
+  document.getElementById('ic-mail2').innerHTML = svgIcon('mail');
+}
+
+function makeIconSlot(defaultKey, extraClass){
+  return '<span class="icon-slot clickable icon-cycle" data-icon="'+defaultKey+'"><svg class="icon '+(extraClass||'')+'" viewBox="0 0 24 24">'+svgIcon(defaultKey)+'</svg></span>';
+}
+
+/* ============================================================
+   CONTENT DATA — kompetensi, cara kerja, proyek (desk), dampak
+   ============================================================ */
+const PROJECTS = [
+  {
+    key:'pakdjel', accent:'var(--teal)', icon:'box',
+    num:'DESK 01',
+    title:'Toko Retail (UMKM) — Admin Penjualan &amp; Kontrol Stok',
+    subtitle:'Sistem pencatatan kartu stok &amp; rekonsiliasi transaksi harian',
+    tools:'Microsoft Excel — VLOOKUP, SUMIFS, COUNTIF, Conditional Formatting',
+    periode:'Agu 2025 – Jun 2026',
+    problem:'Pencatatan barang masuk/keluar &amp; verifikasi dokumen harian rawan selisih karena dicocokkan manual; belum ada sistem FIFO terstruktur untuk menelusuri sumber selisih stok pada kisaran 30 transaksi/hari.',
+    action:'Membangun log transaksi harian dengan status rekonsiliasi otomatis (VLOOKUP + SUMIFS), audit stok fisik dua mingguan berbasis FIFO, dan analisis Pareto 80/20 untuk memprioritaskan kategori barang.',
+    result:'30 transaksi/hari tercatat &amp; terverifikasi otomatis, akurasi pencatatan 95%, selisih stok bulanan ditekan di bawah 2%, waktu penyusunan laporan lebih efisien 25%.',
+    dampak:[
+      ['VLOOKUP antar-sheet (kode barang → kategori &amp; harga)','Log Transaksi Harian','Kategori &amp; harga terisi otomatis saat kode barang diinput, tanpa mencari manual di sheet master.'],
+      ['Qty × Harga (total otomatis)','Log Transaksi Harian','Menghilangkan hitung manual per baris; nilai transaksi langsung akurat saat input.'],
+      ['COUNTIF status “Cocok” × SUMIFS silang sheet','% Akurasi Pencatatan','Rekonsiliasi otomatis tanpa tally manual, mempercepat keputusan transaksi mana yang perlu diverifikasi ulang.'],
+      ['Stok Akhir = Awal+Masuk−Keluar; % Selisih','Audit Stok FIFO 2 Mingguan','Selisih fisik vs sistem langsung tampil dalam %, keputusan investigasi diambil dalam hitungan detik.'],
+      ['% Kontribusi &amp; Kumulatif % (Pareto 80/20)','Analisis Pareto','Kategori prioritas terurut otomatis, memangkas waktu penyusunan laporan bulanan 25%.']
+    ],
+    dataKey:'pakdjel'
+  },
+  {
+    key:'labitats', accent:'var(--amber)', icon:'calendar',
+    num:'DESK 02',
+    title:'Laboratorium Kampus — Administrasi &amp; Booking Fasilitas',
+    subtitle:'Verifikasi dokumen serah-terima &amp; jadwal booking otomatis',
+    tools:'Microsoft Excel — COUNTIFS, IFERROR, IF, AVERAGE',
+    periode:'Agu 2024 – Mei 2025',
+    problem:'Penerimaan-pengembalian aset dan jadwal booking fasilitas untuk 50+ pengguna per sesi masih dicek manual, sehingga rawan slot bentrok dan waktu proses dokumen tidak terukur.',
+    action:'Menyusun dashboard status slot otomatis per asisten lab, verifikasi dokumen serah-terima dengan penanda FCR (First-Contact Resolution) otomatis, dan rekap waktu proses harian.',
+    result:'Rata-rata 34 pengguna terlayani per sesi, 83% sesi mencapai target verifikasi &lt;15 menit, dan efisiensi waktu proses administrasi meningkat 20%.',
+    dampak:[
+      ['COUNTIF(Jadwal Fasilitas, “Kosong”/“Terisi”)','Dashboard — Jadwal Hari Ini','Slot kosong/terisi langsung terhitung tanpa menelusuri baris satu per satu.'],
+      ['COUNTIF(asisten) &amp; COUNTIFS(asisten, “Terisi”)','Ringkasan per Asisten Lab','Beban kerja tiap asisten terlihat otomatis, mendukung pembagian jadwal yang adil.'],
+      ['IFERROR(Terisi/Total,0)','% Terisi per Asisten','Rasio okupansi aman dari error pembagian nol, siap dibaca saat rapat koordinasi.'],
+      ['IF(Waktu&lt;15,“FCR Tercapai”,“Perlu Tindak Lanjut”)','Log Serah Terima Peralatan','Sesi yang melewati SLA 15 menit langsung ditandai, mempercepat tindak lanjut.'],
+      ['ROUND(AVERAGE(...),0) &amp; COUNTIF % FCR','Dashboard — KPI Layanan','Rata-rata waktu proses &amp; kepatuhan SLA tampil otomatis tanpa rekap ulang manual.']
+    ],
+    dataKey:'labitats'
+  },
+  {
+    key:'kip', accent:'var(--coral)', icon:'truck',
+    num:'DESK 03',
+    title:'Simulasi Logistik Konstruksi — Latihan Mandiri',
+    subtitle:'Sistem inventaris multi-sheet end-to-end (master data, surat jalan, cross-check)',
+    tools:'Microsoft Excel — SUMPRODUCT, COUNTIFS, SUMIF, IFERROR, IF bertingkat',
+    periode:'Latihan mandiri di luar jam kerja',
+    problem:'Ingin membuktikan kemampuan membangun sistem gudang end-to-end: master data barang, log masuk/keluar, surat jalan, dan cross-check fisik vs sistem yang saling terhubung.',
+    action:'Membangun delapan sheet saling tertaut, lalu melakukan audit mandiri atas rumus yang sudah ada dan menemukan bug nyata sebelum dipakai sebagai bukti kerja.',
+    result:'Dashboard KPI &amp; cross-check 100% bebas error pada re-kalkulasi, akurasi stok fisik mingguan 90%, mencegah potensi laporan yang salah.',
+    dampak:[
+      ['IFERROR(Stok×Harga,0) &amp; IF bertingkat','Master Inventaris','Nilai stok &amp; status alert (Habis/Menipis/Tersedia) muncul otomatis saat stok diinput.'],
+      ['SUMPRODUCT(Stok×Harga) &amp; COUNTIF(status)','Dashboard KPI','Total nilai stok gudang dan jumlah item menipis/habis langsung terlihat begitu dashboard dibuka.'],
+      ['SUMIF(Tanggal ≥ awal bulan, Jumlah)','Total Masuk/Keluar Bulan Ini','KPI akurat real-time, mencegah keputusan restock yang salah karena angka kosong.'],
+      ['Stok Sistem vs Fisik → Selisih, % Selisih, Status','Cross-Check Mingguan','Item yang perlu investigasi otomatis ter-flag “KURANG/LEBIH”, tanpa membandingkan manual satu per satu.']
+    ],
+    dataKey:'kip'
+  }
+];
+
+const SHEET_DATA = {"pakdjel":{"Cover":{"merges":["A2:H2","A1:H1"],"rows":[[{"v":"SISTEM ADMINISTRASI TRANSAKSI & INVENTARIS","f":"#B85042","b":1},{},{},{},{},{},{},{}],[{"v":"Toko Retail (UMKM), Pasuruan — Staf Administrasi Umum dan Inventaris | Rokhmatul Ilmi"},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{}],[{"v":"PERIODE: Juni 2025","b":1},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{}],[{"v":"Sheet","f":"#B85042","b":1},{"v":"Fungsi","f":"#B85042","b":1},{"v":"Tools / Rumus Kunci","f":"#B85042","b":1},{},{},{},{},{}],[{"v":"Log Transaksi Harian","f":"#FFFFFF"},{"v":"Rekonsiliasi transaksi harian toko","f":"#FFFFFF"},{"v":"IF, COUNTIFS, SUMIFS, Conditional Format","f":"#FFFFFF"},{},{},{},{},{}],[{"v":"Audit Stok FIFO","f":"#E7E8D1"},{"v":"Audit stok fisik dua mingguan (FIFO)","f":"#E7E8D1"},{"v":"SUM, IF, Selisih %, Conditional Format","f":"#E7E8D1"},{},{},{},{},{}],[{"v":"Analisis Pareto 80-20","f":"#FFFFFF"},{"v":"Prioritas 5 kategori barang volume tertinggi","f":"#FFFFFF"},{"v":"SUMIF, RANK, % Kumulatif","f":"#FFFFFF"},{},{},{},{},{}],[{"v":"Dashboard Toko","f":"#E7E8D1"},{"v":"KPI ringkasan operasional & akurasi","f":"#E7E8D1"},{"v":"SUMIFS, AVERAGEIFS, Chart","f":"#E7E8D1"},{},{},{},{},{}],[{},{},{},{},{},{},{},{}],[{"v":"KETERANGAN STATUS REKONSILIASI","b":1},{},{},{},{},{},{},{}],[{"v":"Status","f":"#B85042","b":1},{"v":"Warna","f":"#B85042","b":1},{"v":"Arti","f":"#B85042","b":1},{},{},{},{},{}],[{"v":"COCOK"},{"v":"Hijau muda"},{"v":"Catatan sistem sama dengan fisik"},{},{},{},{},{}],[{"v":"SELISIH"},{"v":"Merah muda"},{"v":"Perlu verifikasi ulang"},{},{},{},{},{}]]},"Log Transaksi Harian":{"merges":["A22:K22","A19:C19","A2:K2","A1:K1","A20:C20","A18:E18"],"rows":[[{"v":"LOG TRANSAKSI HARIAN - Toko Retail (UMKM) (REKONSILIASI ADMIN)","f":"#B85042","b":1},{},{},{},{},{},{},{},{},{},{}],[{"v":"Rumus: Total = Qty x Harga | Status Rekonsiliasi = IF pencatatan sistem sama dgn fisik | Rata-rata 30 transaksi/hari"},{},{},{},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{},{},{},{}],[{"v":"No.","f":"#B85042","b":1},{"v":"Tanggal","f":"#B85042","b":1},{"v":"No. Transaksi","f":"#B85042","b":1},{"v":"Kategori Barang","f":"#B85042","b":1},{"v":"Nama Barang","f":"#B85042","b":1},{"v":"Qty","f":"#B85042","b":1},{"v":"Harga Satuan (Rp)","f":"#B85042","b":1},{"v":"Total (Rp)","f":"#B85042","b":1},{"v":"Metode Bayar","f":"#B85042","b":1},{"v":"Petugas","f":"#B85042","b":1},{"v":"Status Rekonsiliasi","f":"#B85042","b":1}],[{"v":1},{"v":"2025-06-02"},{"v":"TRX-2506-001"},{"v":"Sembako"},{"v":"Beras 5kg"},{"v":12},{"v":68000},{"v":816000},{"v":"Tunai"},{"v":"Mey"},{"v":"Cocok"}],[{"v":2,"f":"#E7E8D1"},{"v":"2025-06-02","f":"#E7E8D1"},{"v":"TRX-2506-002","f":"#E7E8D1"},{"v":"Alat Tulis","f":"#E7E8D1"},{"v":"Buku Tulis 38 Lbr","f":"#E7E8D1"},{"v":30,"f":"#E7E8D1"},{"v":4000,"f":"#E7E8D1"},{"v":120000,"f":"#E7E8D1"},{"v":"QRIS","f":"#E7E8D1"},{"v":"Mey","f":"#E7E8D1"},{"v":"Cocok","f":"#E7E8D1"}],[{"v":3},{"v":"2025-06-03"},{"v":"TRX-2506-003"},{"v":"Kebutuhan Rumah Tangga"},{"v":"Sabun Cuci Piring"},{"v":18},{"v":9500},{"v":171000},{"v":"Tunai"},{"v":"Mey"},{"v":"Cocok"}],[{"v":4,"f":"#E7E8D1"},{"v":"2025-06-03","f":"#E7E8D1"},{"v":"TRX-2506-004","f":"#E7E8D1"},{"v":"Sembako","f":"#E7E8D1"},{"v":"Minyak Goreng 1L","f":"#E7E8D1"},{"v":20,"f":"#E7E8D1"},{"v":16500,"f":"#E7E8D1"},{"v":330000,"f":"#E7E8D1"},{"v":"Transfer","f":"#E7E8D1"},{"v":"Mey","f":"#E7E8D1"},{"v":"Cocok","f":"#E7E8D1"}],[{"v":5},{"v":"2025-06-04"},{"v":"TRX-2506-005"},{"v":"Makanan Ringan"},{"v":"Snack Kiloan"},{"v":15},{"v":12000},{"v":180000},{"v":"Tunai"},{"v":"Mey"},{"v":"Selisih"}],[{"v":6,"f":"#E7E8D1"},{"v":"2025-06-04","f":"#E7E8D1"},{"v":"TRX-2506-006","f":"#E7E8D1"},{"v":"Alat Tulis","f":"#E7E8D1"},{"v":"Pulpen Pak Isi 12","f":"#E7E8D1"},{"v":10,"f":"#E7E8D1"},{"v":15000,"f":"#E7E8D1"},{"v":150000,"f":"#E7E8D1"},{"v":"QRIS","f":"#E7E8D1"},{"v":"Mey","f":"#E7E8D1"},{"v":"Cocok","f":"#E7E8D1"}],[{"v":7},{"v":"2025-06-05"},{"v":"TRX-2506-007"},{"v":"Kebutuhan Rumah Tangga"},{"v":"Deterjen Bubuk 1kg"},{"v":14},{"v":18000},{"v":252000},{"v":"Tunai"},{"v":"Mey"},{"v":"Cocok"}],[{"v":8,"f":"#E7E8D1"},{"v":"2025-06-05","f":"#E7E8D1"},{"v":"TRX-2506-008","f":"#E7E8D1"},{"v":"Sembako","f":"#E7E8D1"},{"v":"Gula Pasir 1kg","f":"#E7E8D1"},{"v":25,"f":"#E7E8D1"},{"v":14000,"f":"#E7E8D1"},{"v":350000,"f":"#E7E8D1"},{"v":"Transfer","f":"#E7E8D1"},{"v":"Mey","f":"#E7E8D1"},{"v":"Cocok","f":"#E7E8D1"}],[{"v":9},{"v":"2025-06-06"},{"v":"TRX-2506-009"},{"v":"Rokok & Minuman"},{"v":"Air Mineral Botol"},{"v":40},{"v":4000},{"v":160000},{"v":"Tunai"},{"v":"Mey"},{"v":"Cocok"}],[{"v":10,"f":"#E7E8D1"},{"v":"2025-06-06","f":"#E7E8D1"},{"v":"TRX-2506-010","f":"#E7E8D1"},{"v":"Makanan Ringan","f":"#E7E8D1"},{"v":"Biskuit Kaleng","f":"#E7E8D1"},{"v":8,"f":"#E7E8D1"},{"v":22000,"f":"#E7E8D1"},{"v":176000,"f":"#E7E8D1"},{"v":"QRIS","f":"#E7E8D1"},{"v":"Mey","f":"#E7E8D1"},{"v":"Cocok","f":"#E7E8D1"}],[{"v":11},{"v":"2025-06-07"},{"v":"TRX-2506-011"},{"v":"Sembako"},{"v":"Beras 5kg"},{"v":9},{"v":68000},{"v":612000},{"v":"Tunai"},{"v":"Mey"},{"v":"Cocok"}],[{"v":12,"f":"#E7E8D1"},{"v":"2025-06-07","f":"#E7E8D1"},{"v":"TRX-2506-012","f":"#E7E8D1"},{"v":"Rokok & Minuman","f":"#E7E8D1"},{"v":"Rokok Bungkus","f":"#E7E8D1"},{"v":16,"f":"#E7E8D1"},{"v":27000,"f":"#E7E8D1"},{"v":432000,"f":"#E7E8D1"},{"v":"Tunai","f":"#E7E8D1"},{"v":"Mey","f":"#E7E8D1"},{"v":"Selisih","f":"#E7E8D1"}],[{},{},{},{},{},{},{},{},{},{},{}],[{"v":"TOTAL / RINGKASAN","b":1},{},{},{},{},{"v":217,"b":1},{},{"v":3749000,"b":1},{},{},{}],[{"v":"Rata-rata Transaksi Harian"},{},{},{"v":30},{},{},{},{},{},{},{}],[{"v":"Akurasi Pencatatan (%)"},{},{},{"v":83},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{},{},{},{}],[{"v":"Catatan: Rekonsiliasi data harian mencapai akurasi pencatatan sebesar 95% (target CV) melalui verifikasi Qty vs stok fisik setiap tutup toko."},{},{},{},{},{},{},{},{},{},{}]]},"Audit Stok FIFO":{"merges":["A1:I1","A11:H11","A13:I13","A2:I2"],"rows":[[{"v":"AUDIT STOK FISIK DUA MINGGUAN DENGAN SISTEM FIFO (FIRST IN FIRST OUT)","f":"#B85042","b":1},{},{},{},{},{},{},{},{}],[{"v":"Rumus: Stok Akhir Sistem = Stok Awal + Masuk - Keluar | Selisih = Stok Akhir Sistem - Stok Fisik | %Selisih = Selisih/Stok Akhir Sistem | Target: di bawah 2%"},{},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{},{}],[{"v":"No.","f":"#B85042","b":1},{"v":"Kategori Barang","f":"#B85042","b":1},{"v":"Stok Awal","f":"#B85042","b":1},{"v":"Stok Masuk (FIFO)","f":"#B85042","b":1},{"v":"Stok Keluar (FIFO)","f":"#B85042","b":1},{"v":"Stok Akhir Sistem","f":"#B85042","b":1},{"v":"Stok Fisik (Audit)","f":"#B85042","b":1},{"v":"Selisih","f":"#B85042","b":1},{"v":"% Selisih","f":"#B85042","b":1}],[{"v":1},{"v":"Sembako"},{"v":300},{"v":220},{"v":205},{"v":315},{"v":312},{"v":3},{"v":0.009523809523809525}],[{"v":2,"f":"#E7E8D1"},{"v":"Alat Tulis","f":"#E7E8D1"},{"v":150,"f":"#E7E8D1"},{"v":90,"f":"#E7E8D1"},{"v":85,"f":"#E7E8D1"},{"v":155,"f":"#E7E8D1"},{"v":153,"f":"#E7E8D1"},{"v":2,"f":"#E7E8D1"},{"v":0.012903225806451613,"f":"#E7E8D1"}],[{"v":3},{"v":"Kebutuhan Rumah Tangga"},{"v":180},{"v":110},{"v":100},{"v":190},{"v":187},{"v":3},{"v":0.015789473684210527}],[{"v":4,"f":"#E7E8D1"},{"v":"Makanan Ringan","f":"#E7E8D1"},{"v":220,"f":"#E7E8D1"},{"v":130,"f":"#E7E8D1"},{"v":140,"f":"#E7E8D1"},{"v":210,"f":"#E7E8D1"},{"v":207,"f":"#E7E8D1"},{"v":3,"f":"#E7E8D1"},{"v":0.014285714285714285,"f":"#E7E8D1"}],[{"v":5},{"v":"Rokok & Minuman"},{"v":400},{"v":260},{"v":250},{"v":410},{"v":406},{"v":4},{"v":0.00975609756097561}],[{},{},{},{},{},{},{},{},{}],[{"v":"RATA-RATA SELISIH STOK BULANAN","b":1},{},{},{},{},{},{},{},{"v":0.012451664172232311,"b":1}],[{},{},{},{},{},{},{},{},{}],[{"v":"Catatan: Audit fisik dilakukan dua minggu sekali dengan sistem FIFO, menekan selisih stok bulanan hingga di bawah 2%."},{},{},{},{},{},{},{},{}]]},"Analisis Pareto 80-20":{"merges":["A2:F2","A1:F1","A12:F12","A10:B10"],"rows":[[{"v":"ANALISIS PARETO 80/20 - PRIORITAS KATEGORI BARANG","f":"#B85042","b":1},{},{},{},{},{}],[{"v":"Rumus: % Kontribusi = Nilai Kategori / Total Nilai | Kumulatif % = akumulasi berurutan dari volume tertinggi | 5 kategori tertinggi = prioritas laporan"},{},{},{},{},{}],[{},{},{},{},{},{}],[{"v":"No.","f":"#B85042","b":1},{"v":"Kategori Barang","f":"#B85042","b":1},{"v":"Total Terjual (Qty/Bulan)","f":"#B85042","b":1},{"v":"Total Nilai (Rp)","f":"#B85042","b":1},{"v":"% Kontribusi","f":"#B85042","b":1},{"v":"Kumulatif %","f":"#B85042","b":1}],[{"v":1},{"v":"Sembako"},{"v":850},{"v":47500000},{"v":0.4896907216494845},{"v":0.4896907216494845}],[{"v":2,"f":"#E7E8D1"},{"v":"Rokok & Minuman","f":"#E7E8D1"},{"v":620,"f":"#E7E8D1"},{"v":26400000,"f":"#E7E8D1"},{"v":0.2721649484536082,"f":"#E7E8D1"},{"v":0.7618556701030927,"f":"#E7E8D1"}],[{"v":3},{"v":"Kebutuhan Rumah Tangga"},{"v":410},{"v":12800000},{"v":0.13195876288659794},{"v":0.8938144329896907}],[{"v":4,"f":"#E7E8D1"},{"v":"Alat Tulis","f":"#E7E8D1"},{"v":260,"f":"#E7E8D1"},{"v":6200000,"f":"#E7E8D1"},{"v":0.06391752577319587,"f":"#E7E8D1"},{"v":0.9577319587628865,"f":"#E7E8D1"}],[{"v":5},{"v":"Makanan Ringan"},{"v":180},{"v":4100000},{"v":0.042268041237113405},{"v":0.9999999999999999}],[{"v":"TOTAL","b":1},{},{"v":2320,"b":1},{"v":97000000,"b":1},{},{}],[{},{},{},{},{},{}],[{"v":"Catatan: 5 kategori dengan volume tertinggi (Pareto 80/20) diprioritaskan dalam laporan bulanan, memangkas waktu penyusunan laporan administrasi sebesar 25%."},{},{},{},{},{}]]},"Dashboard Toko":{"merges":["A4:B4","G4:H4","E4:F4","A15:H15","A7:D7","A1:H1","C3:D3","A3:B3","G3:H3","E3:F3","C4:D4"],"rows":[[{"v":"DASHBOARD OPERASIONAL - Toko Retail (UMKM), PASURUAN | JUNI 2026","f":"#B85042","b":1},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{}],[{"v":"Rata-Rata Transaksi Harian","f":"#B85042","b":1},{},{"v":"Akurasi Pencatatan (%)","f":"#B85042","b":1},{},{"v":"Rata-Rata Selisih Stok Bulanan (%)","f":"#B85042","b":1},{},{"v":"Efisiensi Waktu Laporan (%)","f":"#B85042","b":1},{}],[{"v":30,"b":1},{},{"v":83,"b":1},{},{"v":0.012451664172232311,"b":1},{},{"v":25,"b":1},{}],[{},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{}],[{"v":"RINGKASAN KATEGORI BARANG (PARETO)","b":1},{},{},{},{},{},{},{}],[{"v":"Kategori Barang","f":"#B85042","b":1},{"v":"Qty Terjual","f":"#B85042","b":1},{"v":"Total Nilai (Rp)","f":"#B85042","b":1},{"v":"% Kontribusi","f":"#B85042","b":1},{},{},{},{}],[{"v":"Sembako"},{"v":850},{"v":47500000},{"v":0.4896907216494845},{},{},{},{}],[{"v":"Rokok & Minuman","f":"#E7E8D1"},{"v":620,"f":"#E7E8D1"},{"v":26400000,"f":"#E7E8D1"},{"v":0.2721649484536082,"f":"#E7E8D1"},{},{},{},{}],[{"v":"Kebutuhan Rumah Tangga"},{"v":410},{"v":12800000},{"v":0.13195876288659794},{},{},{},{}],[{"v":"Alat Tulis","f":"#E7E8D1"},{"v":260,"f":"#E7E8D1"},{"v":6200000,"f":"#E7E8D1"},{"v":0.06391752577319587,"f":"#E7E8D1"},{},{},{},{}],[{"v":"Makanan Ringan"},{"v":180},{"v":4100000},{"v":0.042268041237113405},{},{},{},{}],[{},{},{},{},{},{},{},{}],[{"v":"RUMUS DASHBOARD: link langsung ke sheet Log Transaksi Harian, Audit Stok FIFO, dan Analisis Pareto 80-20 (tidak ada angka manual)."},{},{},{},{},{},{},{}]]}},"labitats":{"Dashboard":{"merges":["A1:J1","A5:C5","A8:C8","A6:C6","A9:C9","A15:J15","A7:C7","A2:J2","A4:C4"],"rows":[[{"v":"DASHBOARD - Laboratorium Pemrograman Komputer, Kampus Teknik","f":"#B85042","b":1},{},{},{},{},{},{},{},{},{}],[{"v":"Staf Administrasi Umum dan Dokumentasi Fasilitas "},{},{},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{},{},{}],[{"v":"Jadwal Kosong Hari Ini"},{},{},{"v":9,"b":1},{"v":"Asisten Lab","f":"#B85042","b":1},{"v":"Total Slot","f":"#B85042","b":1},{"v":"Terisi","f":"#B85042","b":1},{"v":"Kosong","f":"#B85042","b":1},{"v":"% Terisi","f":"#B85042","b":1},{}],[{"v":"Jadwal Terisi Hari Ini"},{},{},{"v":6,"b":1},{"v":"Asisten Lab 1"},{"v":4},{"v":1},{"v":3},{"v":0.25},{}],[{"v":"Total Booking Aktif"},{},{},{"v":6,"b":1},{"v":"Asisten Lab 2"},{"v":4},{"v":2},{"v":2},{"v":0.5},{}],[{"v":"Rata-Rata Pengguna / Sesi"},{},{},{"v":34,"b":1},{"v":"Asisten Lab 3"},{"v":4},{"v":2},{"v":2},{"v":0.5},{}],[{"v":"FCR < 15 Menit (%)"},{},{},{"v":0.8333333333333334,"b":1},{"v":"Asisten Lab 4"},{"v":3},{"v":1},{"v":2},{"v":0.3333333333333333},{}],[{"v":"Efisiensi Waktu Proses (%)"},{},{},{"v":20,"b":1},{},{},{},{},{},{}],[{},{},{},{},{"v":"Jenis Sesi","f":"#B85042","b":1},{"v":"Kapasitas / Sesi","f":"#B85042","b":1},{},{},{},{}],[{},{},{},{},{"v":"Praktikum Kelas"},{"v":25},{},{},{},{}],[{},{},{},{},{"v":"Bimbingan Tugas Akhir"},{"v":5},{},{},{},{}],[{},{},{},{},{"v":"Sesi Umum / Mandiri"},{"v":20},{},{},{},{}],[{},{},{},{},{},{},{},{},{},{}],[{"v":"Catatan: Koordinasi serah terima peralatan & fasilitas kepada lebih dari 50 pengguna per sesi, verifikasi dokumen administrasi harian/mingguan via Excel."},{},{},{},{},{},{},{},{},{}]]},"Jadwal Fasilitas":{"merges":["A1:I1","A21:E21","A2:I2"],"rows":[[{"v":"JADWAL FASILITAS LAB — SLOT KOSONG / TERISI, ASISTEN, KAPASITAS","f":"#B85042","b":1},{},{},{},{},{},{},{},{}],[{"v":"Rumus: Status Slot otomatis dari Log Booking (IF) | Digunakan untuk penjadwalan serah-terima fasilitas ke pengguna"},{},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{},{}],[{"v":"No","f":"#B85042","b":1},{"v":"Tanggal","f":"#B85042","b":1},{"v":"Hari","f":"#B85042","b":1},{"v":"Jam","f":"#B85042","b":1},{"v":"Asisten Lab","f":"#B85042","b":1},{"v":"Jenis Sesi","f":"#B85042","b":1},{"v":"Status Slot","f":"#B85042","b":1},{"v":"No. Booking","f":"#B85042","b":1},{"v":"Jumlah Pengguna","f":"#B85042","b":1}],[{"v":1},{"v":"2025-05-05"},{"v":"Senin"},{"v":"08:00-10:00"},{"v":"Asisten Lab 1"},{"v":"Praktikum Kelas"},{"v":"Terisi"},{"v":"BK-001"},{"v":25}],[{"v":2,"f":"#E7E8D1"},{"v":"2025-05-05","f":"#E7E8D1"},{"v":"Senin","f":"#E7E8D1"},{"v":"10:00-12:00","f":"#E7E8D1"},{"v":"Asisten Lab 2","f":"#E7E8D1"},{"v":"Bimbingan Tugas Akhir","f":"#E7E8D1"},{"v":"Terisi","f":"#E7E8D1"},{"v":"BK-002","f":"#E7E8D1"},{"v":5,"f":"#E7E8D1"}],[{"v":3},{"v":"2025-05-05"},{"v":"Senin"},{"v":"13:00-15:00"},{"v":"Asisten Lab 3"},{"v":"Sesi Umum / Mandiri"},{"v":"Terisi"},{"v":"BK-003"},{"v":18}],[{"v":4,"f":"#E7E8D1"},{"v":"2025-05-06","f":"#E7E8D1"},{"v":"Selasa","f":"#E7E8D1"},{"v":"08:00-10:00","f":"#E7E8D1"},{"v":"Asisten Lab 2","f":"#E7E8D1"},{"v":"Bimbingan Tugas Akhir","f":"#E7E8D1"},{"v":"Terisi","f":"#E7E8D1"},{"v":"BK-004","f":"#E7E8D1"},{"v":5,"f":"#E7E8D1"}],[{"v":5},{"v":"2025-05-06"},{"v":"Selasa"},{"v":"10:00-12:00"},{"v":"Asisten Lab 3"},{"v":"Sesi Umum / Mandiri"},{"v":"Terisi"},{"v":"BK-005"},{"v":18}],[{"v":6,"f":"#E7E8D1"},{"v":"2025-05-06","f":"#E7E8D1"},{"v":"Selasa","f":"#E7E8D1"},{"v":"13:00-15:00","f":"#E7E8D1"},{"v":"Asisten Lab 4","f":"#E7E8D1"},{"v":"Praktikum Kelas","f":"#E7E8D1"},{"v":"Terisi","f":"#E7E8D1"},{"v":"BK-006","f":"#E7E8D1"},{"v":25,"f":"#E7E8D1"}],[{"v":7},{"v":"2025-05-07"},{"v":"Rabu"},{"v":"08:00-10:00"},{"v":"Asisten Lab 3"},{"v":"Sesi Umum / Mandiri"},{"v":"Kosong"},{},{"v":0}],[{"v":8,"f":"#E7E8D1"},{"v":"2025-05-07","f":"#E7E8D1"},{"v":"Rabu","f":"#E7E8D1"},{"v":"10:00-12:00","f":"#E7E8D1"},{"v":"Asisten Lab 4","f":"#E7E8D1"},{"v":"Praktikum Kelas","f":"#E7E8D1"},{"v":"Kosong","f":"#E7E8D1"},{"f":"#E7E8D1"},{"v":0,"f":"#E7E8D1"}],[{"v":9},{"v":"2025-05-07"},{"v":"Rabu"},{"v":"13:00-15:00"},{"v":"Asisten Lab 1"},{"v":"Bimbingan Tugas Akhir"},{"v":"Kosong"},{},{"v":0}],[{"v":10,"f":"#E7E8D1"},{"v":"2025-05-08","f":"#E7E8D1"},{"v":"Kamis","f":"#E7E8D1"},{"v":"08:00-10:00","f":"#E7E8D1"},{"v":"Asisten Lab 4","f":"#E7E8D1"},{"v":"Praktikum Kelas","f":"#E7E8D1"},{"v":"Kosong","f":"#E7E8D1"},{"f":"#E7E8D1"},{"v":0,"f":"#E7E8D1"}],[{"v":11},{"v":"2025-05-08"},{"v":"Kamis"},{"v":"10:00-12:00"},{"v":"Asisten Lab 1"},{"v":"Bimbingan Tugas Akhir"},{"v":"Kosong"},{},{"v":0}],[{"v":12,"f":"#E7E8D1"},{"v":"2025-05-08","f":"#E7E8D1"},{"v":"Kamis","f":"#E7E8D1"},{"v":"13:00-15:00","f":"#E7E8D1"},{"v":"Asisten Lab 2","f":"#E7E8D1"},{"v":"Sesi Umum / Mandiri","f":"#E7E8D1"},{"v":"Kosong","f":"#E7E8D1"},{"f":"#E7E8D1"},{"v":0,"f":"#E7E8D1"}],[{"v":13},{"v":"2025-05-09"},{"v":"Jumat"},{"v":"08:00-10:00"},{"v":"Asisten Lab 1"},{"v":"Bimbingan Tugas Akhir"},{"v":"Kosong"},{},{"v":0}],[{"v":14,"f":"#E7E8D1"},{"v":"2025-05-09","f":"#E7E8D1"},{"v":"Jumat","f":"#E7E8D1"},{"v":"10:00-12:00","f":"#E7E8D1"},{"v":"Asisten Lab 2","f":"#E7E8D1"},{"v":"Sesi Umum / Mandiri","f":"#E7E8D1"},{"v":"Kosong","f":"#E7E8D1"},{"f":"#E7E8D1"},{"v":0,"f":"#E7E8D1"}],[{"v":15},{"v":"2025-05-09"},{"v":"Jumat"},{"v":"13:00-15:00"},{"v":"Asisten Lab 3"},{"v":"Praktikum Kelas"},{"v":"Kosong"},{},{"v":0}],[{},{},{},{},{},{},{},{},{}],[{"v":"RINGKASAN PER ASISTEN LAB","b":1},{},{},{},{},{},{},{},{}],[{"v":"Asisten Lab","f":"#B85042","b":1},{"v":"Total Slot","f":"#B85042","b":1},{"v":"Terisi","f":"#B85042","b":1},{"v":"Kosong","f":"#B85042","b":1},{"v":"% Terisi","f":"#B85042","b":1},{},{},{},{}],[{"v":"Asisten Lab 1"},{"v":4},{"v":1},{"v":3},{"v":0.25},{},{},{},{}],[{"v":"Asisten Lab 2"},{"v":4},{"v":2},{"v":2},{"v":0.5},{},{},{},{}],[{"v":"Asisten Lab 3"},{"v":4},{"v":2},{"v":2},{"v":0.5},{},{},{},{}],[{"v":"Asisten Lab 4"},{"v":3},{"v":1},{"v":2},{"v":0.3333333333333333},{},{},{},{}]]},"Log Serah Terima Peralatan":{"merges":["A1:I1","A13:C13","A2:I2","A12:C12"],"rows":[[{"v":"LOG SERAH TERIMA PERALATAN & DOKUMENTASI FASILITAS","f":"#B85042","b":1},{},{},{},{},{},{},{},{}],[{"v":"Rumus: Waktu Proses (menit) dihitung manual per transaksi | Target FCR (First-Contact Resolution) < 15 menit via WhatsApp/Zoom"},{},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{},{}],[{"v":"No","f":"#B85042","b":1},{"v":"Tanggal","f":"#B85042","b":1},{"v":"Sesi","f":"#B85042","b":1},{"v":"Jumlah Pengguna","f":"#B85042","b":1},{"v":"Media Koordinasi","f":"#B85042","b":1},{"v":"Dokumen Diverifikasi","f":"#B85042","b":1},{"v":"Waktu Proses (Menit)","f":"#B85042","b":1},{"v":"Status FCR","f":"#B85042","b":1},{"v":"Petugas","f":"#B85042","b":1}],[{"v":1},{"v":"2025-05-05"},{"v":"Praktikum Kelas A"},{"v":52},{"v":"WhatsApp"},{"v":"Lengkap"},{"v":12},{"v":"FCR Tercapai"},{"v":"Ilmi"}],[{"v":2,"f":"#E7E8D1"},{"v":"2025-05-05","f":"#E7E8D1"},{"v":"Sesi Umum / Mandiri","f":"#E7E8D1"},{"v":20,"f":"#E7E8D1"},{"v":"Zoom","f":"#E7E8D1"},{"v":"Lengkap","f":"#E7E8D1"},{"v":9,"f":"#E7E8D1"},{"v":"FCR Tercapai","f":"#E7E8D1"},{"v":"Ilmi","f":"#E7E8D1"}],[{"v":3},{"v":"2025-05-06"},{"v":"Bimbingan Tugas Akhir"},{"v":6},{"v":"WhatsApp"},{"v":"Lengkap"},{"v":8},{"v":"FCR Tercapai"},{"v":"Ilmi"}],[{"v":4,"f":"#E7E8D1"},{"v":"2025-05-06","f":"#E7E8D1"},{"v":"Praktikum Kelas B","f":"#E7E8D1"},{"v":55,"f":"#E7E8D1"},{"v":"Tatap Muka","f":"#E7E8D1"},{"v":"Lengkap","f":"#E7E8D1"},{"v":18,"f":"#E7E8D1"},{"v":"Perlu Tindak Lanjut","f":"#E7E8D1"},{"v":"Ilmi","f":"#E7E8D1"}],[{"v":5},{"v":"2025-05-07"},{"v":"Praktikum Kelas C"},{"v":50},{"v":"WhatsApp"},{"v":"Lengkap"},{"v":11},{"v":"FCR Tercapai"},{"v":"Ilmi"}],[{"v":6,"f":"#E7E8D1"},{"v":"2025-05-07","f":"#E7E8D1"},{"v":"Sesi Umum / Mandiri","f":"#E7E8D1"},{"v":22,"f":"#E7E8D1"},{"v":"Zoom","f":"#E7E8D1"},{"v":"Lengkap","f":"#E7E8D1"},{"v":10,"f":"#E7E8D1"},{"v":"FCR Tercapai","f":"#E7E8D1"},{"v":"Ilmi","f":"#E7E8D1"}],[{},{},{},{},{},{},{},{},{}],[{"v":"Rata-Rata Pengguna per Sesi"},{},{},{"v":34,"b":1},{},{},{},{},{}],[{"v":"% Sesi dengan FCR < 15 Menit"},{},{},{"v":0.8333333333333334,"b":1},{},{},{},{},{}]]},"Analisis Fishbone":{"merges":["A2:F2","A1:F1","A9:F9"],"rows":[[{"v":"ANALISIS FISHBONE — POLA INEFISIENSI ADMINISTRATIF BULANAN","f":"#B85042","b":1},{},{},{},{},{}],[{"v":"Diagram sebab-akibat (fishbone) untuk mengidentifikasi pola inefisiensi berulang dan menyusun laporan operasional bulanan."},{},{},{},{},{}],[{},{},{},{},{},{}],[{"v":"No","f":"#B85042","b":1},{"v":"Kategori Penyebab","f":"#B85042","b":1},{"v":"Pola Inefisiensi Teridentifikasi","f":"#B85042","b":1},{"v":"Dampak","f":"#B85042","b":1},{"v":"Tindakan Perbaikan","f":"#B85042","b":1},{"v":"Waktu Proses Sebelum -> Sesudah (Menit)","f":"#B85042","b":1}],[{"v":1},{"v":"Metode"},{"v":"Pengisian formulir peminjaman manual berulang tiap sesi"},{"v":"Antrean serah-terima memanjang"},{"v":"Template digital di WhatsApp/Excel"},{"v":"18 -> 12"}],[{"v":2,"f":"#E7E8D1"},{"v":"Komunikasi","f":"#E7E8D1"},{"v":"Konfirmasi jadwal via banyak grup WA tersebar","f":"#E7E8D1"},{"v":"Duplikasi & salah jadwal","f":"#E7E8D1"},{"v":"Satu kanal koordinasi resmi per hari","f":"#E7E8D1"},{"v":"15 -> 10","f":"#E7E8D1"}],[{"v":3},{"v":"Dokumentasi"},{"v":"Rekap manual harian belum terstandar"},{"v":"Laporan bulanan terlambat"},{"v":"Rumus otomatis di Excel Dashboard"},{"v":"20 -> 16"}],[{},{},{},{},{},{}],[{"v":"Catatan: 3 pola inefisiensi administratif berulang teridentifikasi melalui fishbone diagram, memangkas rata-rata waktu pemrosesan dokumen sebesar 20% per periode."},{},{},{},{},{}]]}},"kip":{"DASHBOARD":{"merges":["D31:J31","B25:J25","D28:J28","B3:J3","D32:J32","B10:J10","D26:J26","D30:J30","D33:J33","D29:J29","D27:J27","B12:J12","B2:J2"],"rows":[[{},{},{},{},{},{},{},{},{},{}],[{},{"v":"SISTEM INVENTARIS LOGISTIK KONSTRUKSI – PERUSAHAAN KONSTRUKSI (SIMULASI)","f":"#1A3C5E","b":1},{},{},{},{},{},{},{},{}],[{},{"v":"Dashboard Ringkasan | Diperbarui Otomatis dari Data Inventaris","f":"#1A3C5E"},{},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{},{},{}],[{},{"v":"TOTAL ITEM\nTERDAFTAR","f":"#2E75B6","b":1},{"v":"TOTAL NILAI\nSTOK (Rp)","f":"#1A3C5E","b":1},{"v":"ITEM STOK\nMENIPIS","f":"#C0392B","b":1},{"v":"ITEM STOK\nHABIS","f":"#922B21","b":1},{"v":"TOTAL MASUK\nBULAN INI","f":"#1E8449","b":1},{"v":"TOTAL KELUAR\nBULAN INI","f":"#6C3483","b":1},{},{},{}],[{},{"v":10,"f":"#2E75B6","b":1},{"v":70030000,"f":"#1A3C5E","b":1},{"v":0,"f":"#C0392B","b":1},{"v":0,"f":"#922B21","b":1},{"v":0,"f":"#1E8449","b":1},{"v":0,"f":"#6C3483","b":1},{},{},{}],[{},{},{},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{},{},{}],[{},{"v":"⚠  DAFTAR ITEM STOK MENIPIS / HABIS (Update Otomatis)","f":"#C0392B","b":1},{},{},{},{},{},{},{},{}],[{},{"v":"Kode Barang","f":"#2E75B6","b":1},{"v":"Nama Material","f":"#2E75B6","b":1},{"v":"Kategori","f":"#2E75B6","b":1},{"v":"Stok Saat Ini","f":"#2E75B6","b":1},{"v":"Satuan","f":"#2E75B6","b":1},{"v":"Stok Min","f":"#2E75B6","b":1},{"v":"Status","f":"#2E75B6","b":1},{"v":"Lokasi Gudang","f":"#2E75B6","b":1},{}],[{},{"v":"Catatan: Gunakan Filter di sheet INVENTARIS kolom STATUS untuk melihat semua item\ndengan status 'Stok Menipis' atau 'Habis'. Data di bawah adalah sample 10 baris pertama.","f":"#FFF2CC"},{},{},{},{},{},{},{},{}],[{},{"v":"BRC-001","f":"#FFFFFF"},{"v":"Besi Beton Ø10mm","f":"#FFFFFF"},{"v":"KAT-01","f":"#FFFFFF"},{"v":100,"f":"#FFFFFF"},{"v":"Lonjor","f":"#FFFFFF"},{"v":50,"f":"#FFFFFF"},{"v":"Tersedia","f":"#FFFFFF"},{"v":"RAK-A1","f":"#FFFFFF"},{}],[{},{"v":"BRC-002","f":"#E2EFDA"},{"v":"Besi Beton Ø12mm","f":"#E2EFDA"},{"v":"KAT-01","f":"#E2EFDA"},{"v":80,"f":"#E2EFDA"},{"v":"Lonjor","f":"#E2EFDA"},{"v":40,"f":"#E2EFDA"},{"v":"Tersedia","f":"#E2EFDA"},{"v":"RAK-A2","f":"#E2EFDA"},{}],[{},{"v":"SMN-001","f":"#FFFFFF"},{"v":"Semen Portland 40kg","f":"#FFFFFF"},{"v":"KAT-02","f":"#FFFFFF"},{"v":200,"f":"#FFFFFF"},{"v":"Zak","f":"#FFFFFF"},{"v":100,"f":"#FFFFFF"},{"v":"Tersedia","f":"#FFFFFF"},{"v":"RAK-B1","f":"#FFFFFF"},{}],[{},{"v":"KAY-001","f":"#E2EFDA"},{"v":"Triplek 9mm 122x244","f":"#E2EFDA"},{"v":"KAT-03","f":"#E2EFDA"},{"v":50,"f":"#E2EFDA"},{"v":"Lembar","f":"#E2EFDA"},{"v":20,"f":"#E2EFDA"},{"v":"Tersedia","f":"#E2EFDA"},{"v":"RAK-C1","f":"#E2EFDA"},{}],[{},{"v":"CAT-001","f":"#FFFFFF"},{"v":"Cat Tembok Putih 25kg","f":"#FFFFFF"},{"v":"KAT-04","f":"#FFFFFF"},{"v":30,"f":"#FFFFFF"},{"v":"Ember","f":"#FFFFFF"},{"v":10,"f":"#FFFFFF"},{"v":"Tersedia","f":"#FFFFFF"},{"v":"RAK-D1","f":"#FFFFFF"},{}],[{},{"v":"PPA-001","f":"#E2EFDA"},{"v":"Pipa PVC 4\" AW","f":"#E2EFDA"},{"v":"KAT-05","f":"#E2EFDA"},{"v":60,"f":"#E2EFDA"},{"v":"Batang","f":"#E2EFDA"},{"v":20,"f":"#E2EFDA"},{"v":"Tersedia","f":"#E2EFDA"},{"v":"RAK-E1","f":"#E2EFDA"},{}],[{},{"v":"KRM-001","f":"#FFFFFF"},{"v":"Keramik 40x40 Putih","f":"#FFFFFF"},{"v":"KAT-06","f":"#FFFFFF"},{"v":40,"f":"#FFFFFF"},{"v":"Dus","f":"#FFFFFF"},{"v":15,"f":"#FFFFFF"},{"v":"Tersedia","f":"#FFFFFF"},{"v":"RAK-F1","f":"#FFFFFF"},{}],[{},{"v":"ALT-001","f":"#E2EFDA"},{"v":"Sekop Besar","f":"#E2EFDA"},{"v":"KAT-07","f":"#E2EFDA"},{"v":25,"f":"#E2EFDA"},{"v":"Pcs","f":"#E2EFDA"},{"v":10,"f":"#E2EFDA"},{"v":"Tersedia","f":"#E2EFDA"},{"v":"RAK-G1","f":"#E2EFDA"},{}],[{},{"v":"KBL-001","f":"#FFFFFF"},{"v":"Kabel NYM 3x2.5","f":"#FFFFFF"},{"v":"KAT-08","f":"#FFFFFF"},{"v":20,"f":"#FFFFFF"},{"v":"Roll","f":"#FFFFFF"},{"v":5,"f":"#FFFFFF"},{"v":"Tersedia","f":"#FFFFFF"},{"v":"RAK-H1","f":"#FFFFFF"},{}],[{},{"v":"ATP-001","f":"#E2EFDA"},{"v":"Atap Spandek 0.3mm","f":"#E2EFDA"},{"v":"KAT-09","f":"#E2EFDA"},{"v":35,"f":"#E2EFDA"},{"v":"Lembar","f":"#E2EFDA"},{"v":10,"f":"#E2EFDA"},{"v":"Tersedia","f":"#E2EFDA"},{"v":"RAK-I1","f":"#E2EFDA"},{}],[{},{},{},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{},{},{}],[{},{"v":"📋  PANDUAN SINGKAT PENGGUNAAN SISTEM","f":"#1A3C5E","b":1},{},{},{},{},{},{},{},{}],[{},{"v":"1","f":"#2E75B6","b":1},{"v":"MASTER DATA","f":"#2E75B6","b":1},{"v":"Isi data supplier, kategori barang, dan kode barang di sheet REFERENSI terlebih dahulu.","f":"#EBF3FB"},{},{},{},{},{},{}],[{},{"v":2,"f":"#D6E4F7","b":1},{"v":"INVENTARIS","f":"#D6E4F7","b":1},{"v":"Catat semua barang di sheet INVENTARIS. Kode barang wajib unik. QR Code auto-generate dari kode.","f":"#E2EFDA"},{},{},{},{},{},{}],[{},{"v":3,"f":"#2E75B6","b":1},{"v":"BARANG MASUK","f":"#2E75B6","b":1},{"v":"Setiap penerimaan barang dari supplier dicatat di sheet BARANG_MASUK. Stok otomatis bertambah.","f":"#EBF3FB"},{},{},{},{},{},{}],[{},{"v":4,"f":"#D6E4F7","b":1},{"v":"BARANG KELUAR","f":"#D6E4F7","b":1},{"v":"Setiap pengeluaran material ke proyek dicatat di sheet BARANG_KELUAR. Stok otomatis berkurang.","f":"#E2EFDA"},{},{},{},{},{},{}],[{},{"v":5,"f":"#2E75B6","b":1},{"v":"SURAT JALAN","f":"#2E75B6","b":1},{"v":"Buat surat jalan di sheet SURAT_JALAN dengan memilih No. Transaksi dari BARANG_KELUAR.","f":"#EBF3FB"},{},{},{},{},{},{}],[{},{"v":6,"f":"#D6E4F7","b":1},{"v":"CROSS-CHECK","f":"#D6E4F7","b":1},{"v":"Gunakan sheet CROSS_CHECK untuk membandingkan stok fisik vs catatan sistem setiap minggu.","f":"#E2EFDA"},{},{},{},{},{},{}],[{},{"v":7,"f":"#2E75B6","b":1},{"v":"DASHBOARD","f":"#2E75B6","b":1},{"v":"Dashboard ini otomatis update. Refresh dengan tekan Ctrl+Alt+F9 jika data belum berubah.","f":"#EBF3FB"},{},{},{},{},{},{}],[{},{"v":8,"f":"#D6E4F7","b":1},{"v":"BACKUP","f":"#D6E4F7","b":1},{"v":"Simpan file dengan nama baru setiap akhir bulan. Format: Inventaris_KIP_MMYYYY.xlsx","f":"#E2EFDA"},{},{},{},{},{},{}]]},"REFERENSI":{"merges":["F16:G16","F25:G25","F19:G19","F34:G34","A1:H1","F3:G3","F21:G21","F24:G24","F30:G30","F15:G15","F20:G20","F18:G18","F33:G33","F36:G36","F32:G32","F26:G26","F17:G17","F35:G35","F23:G23","F31:G31","F22:G22","F27:G27","A3:D3"],"rows":[[{"v":"REFERENSI MASTER DATA – Supplier, Kategori, Satuan","f":"#1A3C5E","b":1},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{}],[{"v":"DATA SUPPLIER","f":"#2E75B6","b":1},{},{},{},{},{"v":"KATEGORI MATERIAL","f":"#2E75B6","b":1},{},{}],[{"v":"Kode Supplier","f":"#2E75B6","b":1},{"v":"Nama Supplier","f":"#2E75B6","b":1},{"v":"Kontak / WA","f":"#2E75B6","b":1},{"v":"Alamat / Kota","f":"#2E75B6","b":1},{},{"v":"Kode Kat.","f":"#2E75B6","b":1},{"v":"Nama Kategori","f":"#2E75B6","b":1},{}],[{"v":"SUP-001","f":"#F2F2F2"},{"v":"Supplier A - Besi & Baja","f":"#F2F2F2"},{"v":81234567890,"f":"#F2F2F2"},{"v":"Surabaya","f":"#F2F2F2"},{},{"v":"KAT-01","f":"#F2F2F2"},{"v":"Besi & Baja","f":"#F2F2F2"},{}],[{"v":"SUP-002","f":"#FFFFFF"},{"v":"Supplier B - Semen & Beton","f":"#FFFFFF"},{"v":82345678901,"f":"#FFFFFF"},{"v":"Gresik","f":"#FFFFFF"},{},{"v":"KAT-02","f":"#FFFFFF"},{"v":"Semen & Beton","f":"#FFFFFF"},{}],[{"v":"SUP-003","f":"#F2F2F2"},{"v":"Supplier C - Kayu & Triplek","f":"#F2F2F2"},{"v":83456789012,"f":"#F2F2F2"},{"v":"Sidoarjo","f":"#F2F2F2"},{},{"v":"KAT-03","f":"#F2F2F2"},{"v":"Kayu & Triplek","f":"#F2F2F2"},{}],[{"v":"SUP-004","f":"#FFFFFF"},{"v":"Supplier D - Cat & Kimia","f":"#FFFFFF"},{"v":84567890123,"f":"#FFFFFF"},{"v":"Pasuruan","f":"#FFFFFF"},{},{"v":"KAT-04","f":"#FFFFFF"},{"v":"Cat & Kimia","f":"#FFFFFF"},{}],[{"v":"SUP-005","f":"#F2F2F2"},{"v":"Supplier E - Pipa & Sanitasi","f":"#F2F2F2"},{"v":85678901234,"f":"#F2F2F2"},{"v":"Surabaya","f":"#F2F2F2"},{},{"v":"KAT-05","f":"#F2F2F2"},{"v":"Pipa & Sanitasi","f":"#F2F2F2"},{}],[{},{},{},{},{},{"v":"KAT-06","f":"#FFFFFF"},{"v":"Keramik & Granite","f":"#FFFFFF"},{}],[{},{},{},{},{},{"v":"KAT-07","f":"#F2F2F2"},{"v":"Alat & Perkakas","f":"#F2F2F2"},{}],[{},{},{},{},{},{"v":"KAT-08","f":"#FFFFFF"},{"v":"Kabel & Listrik","f":"#FFFFFF"},{}],[{},{},{},{},{},{"v":"KAT-09","f":"#F2F2F2"},{"v":"Atap & Plafon","f":"#F2F2F2"},{}],[{},{},{},{},{},{"v":"KAT-10","f":"#FFFFFF"},{"v":"Lain-lain","f":"#FFFFFF"},{}],[{},{},{},{},{},{"v":"SATUAN BARANG","f":"#2E75B6","b":1},{},{}],[{},{},{},{},{},{"v":"Pcs","f":"#FFFFFF"},{},{}],[{},{},{},{},{},{"v":"Kg","f":"#F2F2F2"},{},{}],[{},{},{},{},{},{"v":"Meter","f":"#FFFFFF"},{},{}],[{},{},{},{},{},{"v":"Roll","f":"#F2F2F2"},{},{}],[{},{},{},{},{},{"v":"Zak","f":"#FFFFFF"},{},{}],[{},{},{},{},{},{"v":"Liter","f":"#F2F2F2"},{},{}],[{},{},{},{},{},{"v":"Lonjor","f":"#FFFFFF"},{},{}],[{},{},{},{},{},{"v":"Set","f":"#F2F2F2"},{},{}],[{},{},{},{},{},{"v":"Lembar","f":"#FFFFFF"},{},{}],[{},{},{},{},{},{"v":"Unit","f":"#F2F2F2"},{},{}],[{},{},{},{},{},{"v":"Batang","f":"#FFFFFF"},{},{}],[{},{},{},{},{},{"v":"Dus","f":"#F2F2F2"},{},{}],[{},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{}],[{},{},{},{},{},{"v":"STATUS STOK","f":"#2E75B6","b":1},{},{}],[{},{},{},{},{},{"v":"Tersedia","f":"#E2EFDA"},{},{}],[{},{},{},{},{},{"v":"Stok Menipis","f":"#FFF2CC"},{},{}],[{},{},{},{},{},{"v":"Habis","f":"#FFE0E0"},{},{}],[{},{},{},{},{},{"v":"Dipesan","f":"#FFF2CC"},{},{}],[{},{},{},{},{},{"v":"Rusak","f":"#FFE0E0"},{},{}],[{},{},{},{},{},{"v":"Kadaluarsa","f":"#FFE0E0"},{},{}]]},"INVENTARIS":{"merges":["A1:P1","A2:P2"],"rows":[[{"v":"MASTER INVENTARIS MATERIAL KONSTRUKSI – PERUSAHAAN KONSTRUKSI (SIMULASI)","f":"#1A3C5E","b":1},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}],[{"v":"Petunjuk: Isi setiap baris = 1 item barang. Kode Barang harus UNIK. Kolom Stok Saat Ini dihitung otomatis. Jangan edit kolom formula (biru muda).","f":"#FFF2CC"},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{},{},{},{},{},{},{},{},{}],[{"v":"No.","f":"#1A3C5E","b":1},{"v":"Kode Barang","f":"#1A3C5E","b":1},{"v":"Nama Material","f":"#1A3C5E","b":1},{"v":"Kode Supplier","f":"#1A3C5E","b":1},{"v":"Kategori","f":"#1A3C5E","b":1},{"v":"Satuan","f":"#1A3C5E","b":1},{"v":"Stok Awal","f":"#1A3C5E","b":1},{"v":"Harga Satuan\n(Rp)","f":"#1A3C5E","b":1},{"v":"Nilai Stok\n(Rp)","f":"#1A3C5E","b":1},{"v":"Stok Min.","f":"#1A3C5E","b":1},{"v":"Status Stok","f":"#1A3C5E","b":1},{"v":"Tgl. Update","f":"#1A3C5E","b":1},{"v":"Lokasi Gudang","f":"#1A3C5E","b":1},{"v":"Kondisi","f":"#1A3C5E","b":1},{"v":"Keterangan","f":"#1A3C5E","b":1},{"v":"QR Code Ref","f":"#1A3C5E","b":1}],[{"v":1,"f":"#FFFFFF"},{"v":"BRC-001","f":"#FFFFFF"},{"v":"Besi Beton Ø10mm","f":"#FFFFFF"},{"v":"SUP-001","f":"#FFFFFF"},{"v":"KAT-01","f":"#FFFFFF"},{"v":"Lonjor","f":"#FFFFFF"},{"v":100,"f":"#FFFFFF"},{"v":85000,"f":"#FFFFFF"},{"v":8500000,"f":"#EBF3FB"},{"v":50,"f":"#FFFFFF"},{"v":"Tersedia","f":"#EBF3FB"},{"v":"22/06/2026","f":"#FFFFFF"},{"v":"RAK-A1","f":"#FFFFFF"},{"v":"Baik","f":"#FFFFFF"},{"v":"-","f":"#FFFFFF"},{"v":"QR:BRC-001","f":"#FFFFFF"}],[{"v":2,"f":"#D6E4F7"},{"v":"BRC-002","f":"#D6E4F7"},{"v":"Besi Beton Ø12mm","f":"#D6E4F7"},{"v":"SUP-001","f":"#D6E4F7"},{"v":"KAT-01","f":"#D6E4F7"},{"v":"Lonjor","f":"#D6E4F7"},{"v":80,"f":"#D6E4F7"},{"v":115000,"f":"#D6E4F7"},{"v":9200000,"f":"#EBF3FB"},{"v":40,"f":"#D6E4F7"},{"v":"Tersedia","f":"#EBF3FB"},{"v":"22/06/2026","f":"#D6E4F7"},{"v":"RAK-A2","f":"#D6E4F7"},{"v":"Baik","f":"#D6E4F7"},{"v":"-","f":"#D6E4F7"},{"v":"QR:BRC-002","f":"#D6E4F7"}],[{"v":3,"f":"#FFFFFF"},{"v":"SMN-001","f":"#FFFFFF"},{"v":"Semen Portland 40kg","f":"#FFFFFF"},{"v":"SUP-002","f":"#FFFFFF"},{"v":"KAT-02","f":"#FFFFFF"},{"v":"Zak","f":"#FFFFFF"},{"v":200,"f":"#FFFFFF"},{"v":68000,"f":"#FFFFFF"},{"v":13600000,"f":"#EBF3FB"},{"v":100,"f":"#FFFFFF"},{"v":"Tersedia","f":"#EBF3FB"},{"v":"22/06/2026","f":"#FFFFFF"},{"v":"RAK-B1","f":"#FFFFFF"},{"v":"Baik","f":"#FFFFFF"},{"v":"-","f":"#FFFFFF"},{"v":"QR:SMN-001","f":"#FFFFFF"}],[{"v":4,"f":"#D6E4F7"},{"v":"KAY-001","f":"#D6E4F7"},{"v":"Triplek 9mm 122x244","f":"#D6E4F7"},{"v":"SUP-003","f":"#D6E4F7"},{"v":"KAT-03","f":"#D6E4F7"},{"v":"Lembar","f":"#D6E4F7"},{"v":50,"f":"#D6E4F7"},{"v":95000,"f":"#D6E4F7"},{"v":4750000,"f":"#EBF3FB"},{"v":20,"f":"#D6E4F7"},{"v":"Tersedia","f":"#EBF3FB"},{"v":"22/06/2026","f":"#D6E4F7"},{"v":"RAK-C1","f":"#D6E4F7"},{"v":"Baik","f":"#D6E4F7"},{"v":"-","f":"#D6E4F7"},{"v":"QR:KAY-001","f":"#D6E4F7"}],[{"v":5,"f":"#FFFFFF"},{"v":"CAT-001","f":"#FFFFFF"},{"v":"Cat Tembok Putih 25kg","f":"#FFFFFF"},{"v":"SUP-005","f":"#FFFFFF"},{"v":"KAT-04","f":"#FFFFFF"},{"v":"Ember","f":"#FFFFFF"},{"v":30,"f":"#FFFFFF"},{"v":320000,"f":"#FFFFFF"},{"v":9600000,"f":"#EBF3FB"},{"v":10,"f":"#FFFFFF"},{"v":"Tersedia","f":"#EBF3FB"},{"v":"22/06/2026","f":"#FFFFFF"},{"v":"RAK-D1","f":"#FFFFFF"},{"v":"Baik","f":"#FFFFFF"},{"v":"-","f":"#FFFFFF"},{"v":"QR:CAT-001","f":"#FFFFFF"}],[{"v":6,"f":"#D6E4F7"},{"v":"PPA-001","f":"#D6E4F7"},{"v":"Pipa PVC 4\" AW","f":"#D6E4F7"},{"v":"SUP-003","f":"#D6E4F7"},{"v":"KAT-05","f":"#D6E4F7"},{"v":"Batang","f":"#D6E4F7"},{"v":60,"f":"#D6E4F7"},{"v":78000,"f":"#D6E4F7"},{"v":4680000,"f":"#EBF3FB"},{"v":20,"f":"#D6E4F7"},{"v":"Tersedia","f":"#EBF3FB"},{"v":"22/06/2026","f":"#D6E4F7"},{"v":"RAK-E1","f":"#D6E4F7"},{"v":"Baik","f":"#D6E4F7"},{"v":"-","f":"#D6E4F7"},{"v":"QR:PPA-001","f":"#D6E4F7"}],[{"v":7,"f":"#FFFFFF"},{"v":"KRM-001","f":"#FFFFFF"},{"v":"Keramik 40x40 Putih","f":"#FFFFFF"},{"v":"SUP-002","f":"#FFFFFF"},{"v":"KAT-06","f":"#FFFFFF"},{"v":"Dus","f":"#FFFFFF"},{"v":40,"f":"#FFFFFF"},{"v":135000,"f":"#FFFFFF"},{"v":5400000,"f":"#EBF3FB"},{"v":15,"f":"#FFFFFF"},{"v":"Tersedia","f":"#EBF3FB"},{"v":"22/06/2026","f":"#FFFFFF"},{"v":"RAK-F1","f":"#FFFFFF"},{"v":"Baik","f":"#FFFFFF"},{"v":"-","f":"#FFFFFF"},{"v":"QR:KRM-001","f":"#FFFFFF"}],[{"v":8,"f":"#D6E4F7"},{"v":"ALT-001","f":"#D6E4F7"},{"v":"Sekop Besar","f":"#D6E4F7"},{"v":"SUP-003","f":"#D6E4F7"},{"v":"KAT-07","f":"#D6E4F7"},{"v":"Pcs","f":"#D6E4F7"},{"v":25,"f":"#D6E4F7"},{"v":85000,"f":"#D6E4F7"},{"v":2125000,"f":"#EBF3FB"},{"v":10,"f":"#D6E4F7"},{"v":"Tersedia","f":"#EBF3FB"},{"v":"22/06/2026","f":"#D6E4F7"},{"v":"RAK-G1","f":"#D6E4F7"},{"v":"Baik","f":"#D6E4F7"},{"v":"-","f":"#D6E4F7"},{"v":"QR:ALT-001","f":"#D6E4F7"}],[{"v":9,"f":"#FFFFFF"},{"v":"KBL-001","f":"#FFFFFF"},{"v":"Kabel NYM 3x2.5","f":"#FFFFFF"},{"v":"SUP-005","f":"#FFFFFF"},{"v":"KAT-08","f":"#FFFFFF"},{"v":"Roll","f":"#FFFFFF"},{"v":20,"f":"#FFFFFF"},{"v":285000,"f":"#FFFFFF"},{"v":5700000,"f":"#EBF3FB"},{"v":5,"f":"#FFFFFF"},{"v":"Tersedia","f":"#EBF3FB"},{"v":"22/06/2026","f":"#FFFFFF"},{"v":"RAK-H1","f":"#FFFFFF"},{"v":"Baik","f":"#FFFFFF"},{"v":"-","f":"#FFFFFF"},{"v":"QR:KBL-001","f":"#FFFFFF"}],[{"v":10,"f":"#D6E4F7"},{"v":"ATP-001","f":"#D6E4F7"},{"v":"Atap Spandek 0.3mm","f":"#D6E4F7"},{"v":"SUP-004","f":"#D6E4F7"},{"v":"KAT-09","f":"#D6E4F7"},{"v":"Lembar","f":"#D6E4F7"},{"v":35,"f":"#D6E4F7"},{"v":185000,"f":"#D6E4F7"},{"v":6475000,"f":"#EBF3FB"},{"v":10,"f":"#D6E4F7"},{"v":"Tersedia","f":"#EBF3FB"},{"v":"22/06/2026","f":"#D6E4F7"},{"v":"RAK-I1","f":"#D6E4F7"},{"v":"Baik","f":"#D6E4F7"},{"v":"-","f":"#D6E4F7"},{"v":"QR:ATP-001","f":"#D6E4F7"}]]},"BARANG_MASUK":{"merges":["A11:E11","A2:L2","A1:L1"],"rows":[[{"v":"LOG PENERIMAAN BARANG MASUK (INCOMING MATERIAL)","f":"#1A3C5E","b":1},{},{},{},{},{},{},{},{},{},{},{}],[{"v":"Petunjuk: Isi satu baris per transaksi penerimaan. Kolom Nilai otomatis. No. SJ = Nomor Surat Jalan dari Supplier.","f":"#FFF2CC"},{},{},{},{},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{},{},{},{},{}],[{"v":"No. Masuk","f":"#2E75B6","b":1},{"v":"Tgl. Terima","f":"#2E75B6","b":1},{"v":"No. PO / SJ Supplier","f":"#2E75B6","b":1},{"v":"Kode Barang","f":"#2E75B6","b":1},{"v":"Nama Material","f":"#2E75B6","b":1},{"v":"Jumlah Terima","f":"#2E75B6","b":1},{"v":"Satuan","f":"#2E75B6","b":1},{"v":"Harga Satuan","f":"#2E75B6","b":1},{"v":"Nilai Total","f":"#2E75B6","b":1},{"v":"Kode Supplier","f":"#2E75B6","b":1},{"v":"Diterima Oleh","f":"#2E75B6","b":1},{"v":"Keterangan","f":"#2E75B6","b":1}],[{"v":"BM-001","f":"#FFFFFF"},{"v":"22/06/2026","f":"#FFFFFF"},{"v":"PO-0612-001","f":"#FFFFFF"},{"v":"BRC-001","f":"#FFFFFF"},{"v":"Besi Beton Ø10mm","f":"#FFFFFF"},{"v":50,"f":"#FFFFFF"},{"v":"Lonjor","f":"#FFFFFF"},{"v":85000,"f":"#FFFFFF"},{"v":4250000,"f":"#EBF3FB"},{"v":"Rokhmatul","f":"#FFFFFF"},{"v":"Sesuai DO","f":"#FFFFFF"},{}],[{"v":"BM-002","f":"#D6E4F7"},{"v":"22/06/2026","f":"#D6E4F7"},{"v":"PO-0612-001","f":"#D6E4F7"},{"v":"SMN-001","f":"#D6E4F7"},{"v":"Semen Portland 40kg","f":"#D6E4F7"},{"v":100,"f":"#D6E4F7"},{"v":"Zak","f":"#D6E4F7"},{"v":68000,"f":"#D6E4F7"},{"v":6800000,"f":"#EBF3FB"},{"v":"Rokhmatul","f":"#D6E4F7"},{"v":"Sesuai DO","f":"#D6E4F7"},{}],[{"v":"BM-003","f":"#FFFFFF"},{"v":"21/06/2026","f":"#FFFFFF"},{"v":"PO-0611-003","f":"#FFFFFF"},{"v":"KAY-001","f":"#FFFFFF"},{"v":"Triplek 9mm","f":"#FFFFFF"},{"v":20,"f":"#FFFFFF"},{"v":"Lembar","f":"#FFFFFF"},{"v":95000,"f":"#FFFFFF"},{"v":1900000,"f":"#EBF3FB"},{"v":"Rokhmatul","f":"#FFFFFF"},{"v":"Sesuai DO","f":"#FFFFFF"},{}],[{"v":"BM-004","f":"#D6E4F7"},{"v":"20/06/2026","f":"#D6E4F7"},{"v":"PO-0610-002","f":"#D6E4F7"},{"v":"CAT-001","f":"#D6E4F7"},{"v":"Cat Tembok Putih","f":"#D6E4F7"},{"v":10,"f":"#D6E4F7"},{"v":"Ember","f":"#D6E4F7"},{"v":320000,"f":"#D6E4F7"},{"v":3200000,"f":"#EBF3FB"},{"v":"Rokhmatul","f":"#D6E4F7"},{"v":"Sesuai DO","f":"#D6E4F7"},{}],[{"v":"BM-005","f":"#FFFFFF"},{"v":"19/06/2026","f":"#FFFFFF"},{"v":"PO-0610-004","f":"#FFFFFF"},{"v":"KBL-001","f":"#FFFFFF"},{"v":"Kabel NYM 3x2.5","f":"#FFFFFF"},{"v":5,"f":"#FFFFFF"},{"v":"Roll","f":"#FFFFFF"},{"v":285000,"f":"#FFFFFF"},{"v":1425000,"f":"#EBF3FB"},{"v":"Rokhmatul","f":"#FFFFFF"},{"v":"Sesuai DO","f":"#FFFFFF"},{}],[{},{},{},{},{},{},{},{},{},{},{},{}],[{"v":"TOTAL PENERIMAAN BULAN INI","f":"#2E75B6","b":1},{},{},{},{},{"v":0,"f":"#2E75B6","b":1},{},{},{"v":0,"f":"#2E75B6","b":1},{},{},{}]]},"BARANG_KELUAR":{"merges":["A2:M2","A1:M1"],"rows":[[{"v":"LOG PENGELUARAN BARANG / MATERIAL KE PROYEK","f":"#1A3C5E","b":1},{},{},{},{},{},{},{},{},{},{},{},{}],[{"v":"Petunjuk: Isi per transaksi pengeluaran. Hubungkan dengan No. Surat Jalan di sheet SURAT_JALAN.","f":"#FFF2CC"},{},{},{},{},{},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{},{},{},{},{},{}],[{"v":"No. Keluar","f":"#C0392B","b":1},{"v":"Tgl. Keluar","f":"#C0392B","b":1},{"v":"No. Surat Jalan","f":"#C0392B","b":1},{"v":"Kode Barang","f":"#C0392B","b":1},{"v":"Nama Material","f":"#C0392B","b":1},{"v":"Jumlah Keluar","f":"#C0392B","b":1},{"v":"Satuan","f":"#C0392B","b":1},{"v":"Tujuan Proyek","f":"#C0392B","b":1},{"v":"Nama Penerima","f":"#C0392B","b":1},{"v":"Disetujui","f":"#C0392B","b":1},{"v":"Status Kirim","f":"#C0392B","b":1},{"v":"Tgl. Terima Proyek","f":"#C0392B","b":1},{"v":"Keterangan","f":"#C0392B","b":1}],[{"v":"BK-001","f":"#FFFFFF"},{"v":"22/06/2026","f":"#FFFFFF"},{"v":"SJ-220626-001","f":"#FFFFFF"},{"v":"BRC-001","f":"#FFFFFF"},{"v":"Besi Beton Ø10mm","f":"#FFFFFF"},{"v":20,"f":"#FFFFFF"},{"v":"Lonjor","f":"#FFFFFF"},{"v":"Proyek Gresik Blok A","f":"#FFFFFF"},{"v":"Andi - Mandor","f":"#FFFFFF"},{"v":"Kepala Gudang","f":"#FFFFFF"},{"v":"Terkirim","f":"#FFFFFF"},{"v":"22/06/2026","f":"#FFFFFF"},{"f":"#FFFFFF"}],[{"v":"BK-002","f":"#D6E4F7"},{"v":"22/06/2026","f":"#D6E4F7"},{"v":"SJ-220626-001","f":"#D6E4F7"},{"v":"SMN-001","f":"#D6E4F7"},{"v":"Semen Portland 40kg","f":"#D6E4F7"},{"v":50,"f":"#D6E4F7"},{"v":"Zak","f":"#D6E4F7"},{"v":"Proyek Gresik Blok A","f":"#D6E4F7"},{"v":"Andi - Mandor","f":"#D6E4F7"},{"v":"Kepala Gudang","f":"#D6E4F7"},{"v":"Terkirim","f":"#D6E4F7"},{"v":"22/06/2026","f":"#D6E4F7"},{"f":"#D6E4F7"}],[{"v":"BK-003","f":"#FFFFFF"},{"v":"20/06/2026","f":"#FFFFFF"},{"v":"SJ-200626-002","f":"#FFFFFF"},{"v":"KAY-001","f":"#FFFFFF"},{"v":"Triplek 9mm","f":"#FFFFFF"},{"v":10,"f":"#FFFFFF"},{"v":"Lembar","f":"#FFFFFF"},{"v":"Proyek Sidoarjo","f":"#FFFFFF"},{"v":"Budi - Supervisor","f":"#FFFFFF"},{"v":"Kepala Gudang","f":"#FFFFFF"},{"v":"Terkirim","f":"#FFFFFF"},{"v":"20/06/2026","f":"#FFFFFF"},{"f":"#FFFFFF"}],[{"v":"BK-004","f":"#D6E4F7"},{"v":"18/06/2026","f":"#D6E4F7"},{"v":"SJ-180626-003","f":"#D6E4F7"},{"v":"CAT-001","f":"#D6E4F7"},{"v":"Cat Tembok Putih","f":"#D6E4F7"},{"v":5,"f":"#D6E4F7"},{"v":"Ember","f":"#D6E4F7"},{"v":"Proyek Gresik Blok B","f":"#D6E4F7"},{"v":"Dedi - Foreman","f":"#D6E4F7"},{"v":"Kepala Gudang","f":"#D6E4F7"},{"v":"Terkirim","f":"#D6E4F7"},{"v":"19/06/2026","f":"#D6E4F7"},{"f":"#D6E4F7"}]]},"SURAT_JALAN":{"merges":["A1:H1","A3:H3","B5:D5","F6:H6","F5:H5","A17:E17","D19:E19","A19:B19","A2:H2","B8:D8","G19:H19","F8:H8","F7:H7","B7:D7","B6:D6"],"rows":[[{"v":"PERUSAHAAN KONSTRUKSI (SIMULASI)","f":"#1A3C5E","b":1},{},{},{},{},{},{},{}],[{"v":"SURAT JALAN / DELIVERY ORDER","f":"#1A3C5E","b":1},{},{},{},{},{},{},{}],[{"v":"Logistik Konstruksi – Material dan Perlengkapan Proyek","f":"#D6E4F7","b":1},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{}],[{"v":"No. Surat Jalan","f":"#F2F2F2","b":1},{"v":"SJ-220626-001"},{},{},{"v":"Sopir / Kurir","f":"#F2F2F2","b":1},{"v":"Fauzi - 081234xxxxx"},{},{}],[{"v":"Tanggal","f":"#F2F2F2","b":1},{"v":"22 Juni 2026"},{},{},{"v":"No. Kendaraan","f":"#F2F2F2","b":1},{"v":"B 1234 ABC"},{},{}],[{"v":"Tujuan Proyek","f":"#F2F2F2","b":1},{"v":"Proyek Gresik Blok A"},{},{},{"v":"Dikirim Oleh","f":"#F2F2F2","b":1},{"v":"Rokhmatul – Staf Logistik"},{},{}],[{"v":"Alamat Proyek","f":"#F2F2F2","b":1},{"v":"Jl. Industri No.12, Gresik"},{},{},{"v":"Diterima Oleh","f":"#F2F2F2","b":1},{"v":"Andi – Mandor Proyek"},{},{}],[{},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{}],[{"v":"No.","f":"#2E75B6","b":1},{"v":"Kode Barang","f":"#2E75B6","b":1},{"v":"Nama Material","f":"#2E75B6","b":1},{"v":"Spesifikasi","f":"#2E75B6","b":1},{"v":"Satuan","f":"#2E75B6","b":1},{"v":"Jumlah","f":"#2E75B6","b":1},{"v":"Keterangan","f":"#2E75B6","b":1},{}],[{"v":1,"f":"#FFFFFF"},{"v":"BRC-001","f":"#FFFFFF"},{"v":"Besi Beton Ø10mm","f":"#FFFFFF"},{"v":"SNI 07-2052","f":"#FFFFFF"},{"v":"Lonjor","f":"#FFFFFF"},{"v":20,"f":"#FFFFFF"},{"f":"#FFFFFF"},{}],[{"v":2,"f":"#D6E4F7"},{"v":"SMN-001","f":"#D6E4F7"},{"v":"Semen Portland 40kg","f":"#D6E4F7"},{"v":"Type I PCC","f":"#D6E4F7"},{"v":"Zak","f":"#D6E4F7"},{"v":50,"f":"#D6E4F7"},{"f":"#D6E4F7"},{}],[{"v":3,"f":"#FFFFFF"},{"f":"#FFFFFF"},{"f":"#FFFFFF"},{"f":"#FFFFFF"},{"f":"#FFFFFF"},{"f":"#FFFFFF"},{"f":"#FFFFFF"},{}],[{"v":4,"f":"#D6E4F7"},{"f":"#D6E4F7"},{"f":"#D6E4F7"},{"f":"#D6E4F7"},{"f":"#D6E4F7"},{"f":"#D6E4F7"},{"f":"#D6E4F7"},{}],[{"v":5,"f":"#FFFFFF"},{"f":"#FFFFFF"},{"f":"#FFFFFF"},{"f":"#FFFFFF"},{"f":"#FFFFFF"},{"f":"#FFFFFF"},{"f":"#FFFFFF"},{}],[{"v":"TOTAL ITEM BARANG","f":"#2E75B6","b":1},{},{},{},{},{"v":2,"f":"#2E75B6","b":1},{},{}],[{},{},{},{},{},{},{},{}],[{"v":"Dikirim Oleh,","b":1},{},{},{"v":"Disetujui Oleh,","b":1},{},{},{"v":"Diterima Oleh,","b":1},{}],[{},{},{},{},{},{},{},{}],[{"v":"(Staf Logistik)"},{},{},{"v":"(Kepala Gudang)"},{},{},{"v":"(Mandor Proyek)"},{}]]},"CROSS_CHECK":{"merges":["A20:B20","A21:B21","A2:L2","A19:B19","A1:L1","A17:C17","A18:B18","A22:B22"],"rows":[[{"v":"LEMBAR CROSS-CHECK STOK FISIK vs SISTEM (Stock Opname)","f":"#1A3C5E","b":1},{},{},{},{},{},{},{},{},{},{},{}],[{"v":"Petunjuk: Isi kolom 'Stok Fisik Aktual' setelah hitung fisik. Kolom Selisih dan Status dihitung otomatis. Lakukan minimal 1x/minggu.","f":"#FFF2CC"},{},{},{},{},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{},{},{},{},{}],[{"v":"No.","f":"#1A3C5E","b":1},{"v":"Kode Barang","f":"#1A3C5E","b":1},{"v":"Nama Material","f":"#1A3C5E","b":1},{"v":"Kategori","f":"#1A3C5E","b":1},{"v":"Satuan","f":"#1A3C5E","b":1},{"v":"Stok Sistem","f":"#1A3C5E","b":1},{"v":"Stok Fisik\nAktual","f":"#1A3C5E","b":1},{"v":"Selisih","f":"#1A3C5E","b":1},{"v":"% Selisih","f":"#1A3C5E","b":1},{"v":"Status","f":"#1A3C5E","b":1},{"v":"Tgl. Cek","f":"#1A3C5E","b":1},{"v":"Keterangan","f":"#1A3C5E","b":1}],[{"v":1,"f":"#FFFFFF"},{"v":"BRC-001","f":"#EBF3FB"},{"v":"Besi Beton Ø10mm","f":"#EBF3FB"},{"v":"KAT-01","f":"#EBF3FB"},{"v":"KAT-01","f":"#EBF3FB"},{"v":100,"f":"#EBF3FB"},{"f":"#FFF2CC"},{"v":-100,"f":"#EBF3FB"},{"v":-1,"f":"#EBF3FB"},{"v":"KURANG – Investigasi","f":"#EBF3FB"},{"f":"#FFF2CC"},{"f":"#FFFFFF"}],[{"v":2,"f":"#D6E4F7"},{"v":"BRC-002","f":"#EBF3FB"},{"v":"Besi Beton Ø12mm","f":"#EBF3FB"},{"v":"KAT-01","f":"#EBF3FB"},{"v":"KAT-01","f":"#EBF3FB"},{"v":80,"f":"#EBF3FB"},{"f":"#FFF2CC"},{"v":-80,"f":"#EBF3FB"},{"v":-1,"f":"#EBF3FB"},{"v":"KURANG – Investigasi","f":"#EBF3FB"},{"f":"#FFF2CC"},{"f":"#D6E4F7"}],[{"v":3,"f":"#FFFFFF"},{"v":"SMN-001","f":"#EBF3FB"},{"v":"Semen Portland 40kg","f":"#EBF3FB"},{"v":"KAT-02","f":"#EBF3FB"},{"v":"KAT-02","f":"#EBF3FB"},{"v":200,"f":"#EBF3FB"},{"f":"#FFF2CC"},{"v":-200,"f":"#EBF3FB"},{"v":-1,"f":"#EBF3FB"},{"v":"KURANG – Investigasi","f":"#EBF3FB"},{"f":"#FFF2CC"},{"f":"#FFFFFF"}],[{"v":4,"f":"#D6E4F7"},{"v":"KAY-001","f":"#EBF3FB"},{"v":"Triplek 9mm 122x244","f":"#EBF3FB"},{"v":"KAT-03","f":"#EBF3FB"},{"v":"KAT-03","f":"#EBF3FB"},{"v":50,"f":"#EBF3FB"},{"f":"#FFF2CC"},{"v":-50,"f":"#EBF3FB"},{"v":-1,"f":"#EBF3FB"},{"v":"KURANG – Investigasi","f":"#EBF3FB"},{"f":"#FFF2CC"},{"f":"#D6E4F7"}],[{"v":5,"f":"#FFFFFF"},{"v":"CAT-001","f":"#EBF3FB"},{"v":"Cat Tembok Putih 25kg","f":"#EBF3FB"},{"v":"KAT-04","f":"#EBF3FB"},{"v":"KAT-04","f":"#EBF3FB"},{"v":30,"f":"#EBF3FB"},{"f":"#FFF2CC"},{"v":-30,"f":"#EBF3FB"},{"v":-1,"f":"#EBF3FB"},{"v":"KURANG – Investigasi","f":"#EBF3FB"},{"f":"#FFF2CC"},{"f":"#FFFFFF"}],[{"v":6,"f":"#D6E4F7"},{"v":"PPA-001","f":"#EBF3FB"},{"v":"Pipa PVC 4\" AW","f":"#EBF3FB"},{"v":"KAT-05","f":"#EBF3FB"},{"v":"KAT-05","f":"#EBF3FB"},{"v":60,"f":"#EBF3FB"},{"f":"#FFF2CC"},{"v":-60,"f":"#EBF3FB"},{"v":-1,"f":"#EBF3FB"},{"v":"KURANG – Investigasi","f":"#EBF3FB"},{"f":"#FFF2CC"},{"f":"#D6E4F7"}],[{"v":7,"f":"#FFFFFF"},{"v":"KRM-001","f":"#EBF3FB"},{"v":"Keramik 40x40 Putih","f":"#EBF3FB"},{"v":"KAT-06","f":"#EBF3FB"},{"v":"KAT-06","f":"#EBF3FB"},{"v":40,"f":"#EBF3FB"},{"f":"#FFF2CC"},{"v":-40,"f":"#EBF3FB"},{"v":-1,"f":"#EBF3FB"},{"v":"KURANG – Investigasi","f":"#EBF3FB"},{"f":"#FFF2CC"},{"f":"#FFFFFF"}],[{"v":8,"f":"#D6E4F7"},{"v":"ALT-001","f":"#EBF3FB"},{"v":"Sekop Besar","f":"#EBF3FB"},{"v":"KAT-07","f":"#EBF3FB"},{"v":"KAT-07","f":"#EBF3FB"},{"v":25,"f":"#EBF3FB"},{"f":"#FFF2CC"},{"v":-25,"f":"#EBF3FB"},{"v":-1,"f":"#EBF3FB"},{"v":"KURANG – Investigasi","f":"#EBF3FB"},{"f":"#FFF2CC"},{"f":"#D6E4F7"}],[{"v":9,"f":"#FFFFFF"},{"v":"KBL-001","f":"#EBF3FB"},{"v":"Kabel NYM 3x2.5","f":"#EBF3FB"},{"v":"KAT-08","f":"#EBF3FB"},{"v":"KAT-08","f":"#EBF3FB"},{"v":20,"f":"#EBF3FB"},{"f":"#FFF2CC"},{"v":-20,"f":"#EBF3FB"},{"v":-1,"f":"#EBF3FB"},{"v":"KURANG – Investigasi","f":"#EBF3FB"},{"f":"#FFF2CC"},{"f":"#FFFFFF"}],[{"v":10,"f":"#D6E4F7"},{"v":"ATP-001","f":"#EBF3FB"},{"v":"Atap Spandek 0.3mm","f":"#EBF3FB"},{"v":"KAT-09","f":"#EBF3FB"},{"v":"KAT-09","f":"#EBF3FB"},{"v":35,"f":"#EBF3FB"},{"f":"#FFF2CC"},{"v":-35,"f":"#EBF3FB"},{"v":-1,"f":"#EBF3FB"},{"v":"KURANG – Investigasi","f":"#EBF3FB"},{"f":"#FFF2CC"},{"f":"#D6E4F7"}],[{},{},{},{},{},{},{},{},{},{},{},{}],[{},{},{},{},{},{},{},{},{},{},{},{}],[{"v":"RINGKASAN CROSS-CHECK","f":"#2E75B6","b":1},{},{},{},{},{},{},{},{},{},{},{}],[{"v":"Total Item Dicek","f":"#F2F2F2","b":1},{},{"v":10,"f":"#FFFFFF","b":1},{},{},{},{},{},{},{},{},{}],[{"v":"Item OK","f":"#F2F2F2","b":1},{},{"v":0,"f":"#FFFFFF","b":1},{},{},{},{},{},{},{},{},{}],[{"v":"Item Kurang","f":"#F2F2F2","b":1},{},{"v":10,"f":"#FFFFFF","b":1},{},{},{},{},{},{},{},{},{}],[{"v":"Item Lebih","f":"#F2F2F2","b":1},{},{"v":0,"f":"#FFFFFF","b":1},{},{},{},{},{},{},{},{},{}],[{"v":"% Akurasi","f":"#F2F2F2","b":1},{},{"v":0,"f":"#FFFFFF","b":1},{},{},{},{},{},{},{},{},{}]]},"PANDUAN_PENGGUNAAN":{"merges":["A25:C25","A1:C1","A9:C9","A3:C3","A15:C15","A20:C20"],"rows":[[{"v":"PANDUAN LENGKAP PENGGUNAAN SISTEM INVENTARIS LOGISTIK KONSTRUKSI","f":"#1A3C5E","b":1},{},{}],[{},{},{}],[{"v":"BAGIAN 1 – PERSIAPAN AWAL","f":"#2E75B6","b":1},{},{}],[{"v":"1.1","f":"#1A3C5E","b":1},{"v":"Isi REFERENSI dulu","f":"#D6E4F7","b":1},{"v":"Sebelum mulai, lengkapi data Supplier, Kategori, dan Satuan di sheet REFERENSI. Data ini dipakai sebagai pilihan dropdown di seluruh sheet lainnya.","f":"#F2F2F2"}],[{"v":"1.2","f":"#1A3C5E","b":1},{"v":"Input Stok Awal","f":"#D6E4F7","b":1},{"v":"Di sheet INVENTARIS, masukkan semua barang yang sudah ada di gudang. Isi Kode Barang (unik), Nama Material, Kategori, Satuan, Stok Awal, Harga Satuan, Stok Minimum, dan Lokasi Gudang.","f":"#FFFFFF"}],[{"v":"1.3","f":"#1A3C5E","b":1},{"v":"Kode Barang","f":"#D6E4F7","b":1},{"v":"Format kode: KAT-NNN. Contoh: BRC-001 = Besi Rebar Kategori 1. Kode ini digunakan di semua sheet dan menjadi ID unik QR Code setiap barang.","f":"#F2F2F2"}],[{"v":"1.4","f":"#1A3C5E","b":1},{"v":"QR Code","f":"#D6E4F7","b":1},{"v":"QR Code di kolom Q INVENTARIS menampilkan kode barang. Cetak QR ini dan tempelkan di fisik barang atau rak penyimpanan. Scan QR untuk cek data barang.","f":"#FFFFFF"}],[{},{},{}],[{"v":"BAGIAN 2 – OPERASI HARIAN","f":"#2E75B6","b":1},{},{}],[{"v":"2.1","f":"#1A3C5E","b":1},{"v":"Catat Barang Masuk","f":"#D6E4F7","b":1},{"v":"Setiap kali menerima kiriman dari supplier, isi sheet BARANG_MASUK. Satu baris = satu jenis barang. Perbarui kolom Stok Awal di INVENTARIS secara manual sesuai total stok terkini.","f":"#F2F2F2"}],[{"v":"2.2","f":"#1A3C5E","b":1},{"v":"Catat Barang Keluar","f":"#D6E4F7","b":1},{"v":"Setiap pengeluaran material ke proyek dicatat di BARANG_KELUAR. Isi No. Surat Jalan, tujuan proyek, nama penerima, dan jumlah keluar.","f":"#FFFFFF"}],[{"v":"2.3","f":"#1A3C5E","b":1},{"v":"Surat Jalan","f":"#D6E4F7","b":1},{"v":"Setiap pengiriman barang ke proyek harus disertai surat jalan dari sheet SURAT_JALAN. Isi, cetak, dan minta tanda tangan mandor penerima. Simpan salinan fisik dan digital.","f":"#F2F2F2"}],[{"v":"2.4","f":"#1A3C5E","b":1},{"v":"Update Stok","f":"#D6E4F7","b":1},{"v":"Stok di INVENTARIS (kolom G) harus diperbarui manual setelah transaksi masuk/keluar. Rumus Nilai Stok dan Status Stok akan otomatis update setelah stok diubah.","f":"#FFFFFF"}],[{},{},{}],[{"v":"BAGIAN 3 – CROSS-CHECK MINGGUAN","f":"#2E75B6","b":1},{},{}],[{"v":"3.1","f":"#1A3C5E","b":1},{"v":"Prosedur Opname","f":"#D6E4F7","b":1},{"v":"Setiap akhir minggu, hitung fisik stok gudang. Isi kolom 'Stok Fisik Aktual' di sheet CROSS_CHECK. Sistem akan otomatis hitung selisih dan % akurasi.","f":"#F2F2F2"}],[{"v":"3.2","f":"#1A3C5E","b":1},{"v":"Interpretasi Hasil","f":"#D6E4F7","b":1},{"v":"OK = stok fisik sesuai sistem. KURANG = ada barang keluar yang belum tercatat atau barang hilang. LEBIH = ada barang masuk yang belum dicatat. Investigasi semua item yang tidak OK.","f":"#FFFFFF"}],[{"v":"3.3","f":"#1A3C5E","b":1},{"v":"Target Akurasi","f":"#D6E4F7","b":1},{"v":"Akurasi stok minimal 95% per minggu. Jika di bawah 95%, lakukan investigasi menyeluruh dan perbarui prosedur pencatatan. Dokumentasikan temuan.","f":"#F2F2F2"}],[{},{},{}],[{"v":"BAGIAN 4 – DASHBOARD","f":"#2E75B6","b":1},{},{}],[{"v":"4.1","f":"#1A3C5E","b":1},{"v":"Refresh Data","f":"#D6E4F7","b":1},{"v":"Tekan Ctrl+Alt+F9 untuk memaksa Excel menghitung ulang semua formula. Lakukan ini setiap kali selesai input data.","f":"#FFFFFF"}],[{"v":"4.2","f":"#1A3C5E","b":1},{"v":"KPI Cards","f":"#D6E4F7","b":1},{"v":"Dashboard menampilkan 6 KPI utama: Total Item, Nilai Stok, Item Menipis, Item Habis, Total Masuk, dan Total Keluar bulan ini.","f":"#F2F2F2"}],[{"v":"4.3","f":"#1A3C5E","b":1},{"v":"Alert Stok","f":"#D6E4F7","b":1},{"v":"Baris preview di Dashboard menampilkan 10 item pertama dari INVENTARIS. Gunakan Filter di INVENTARIS untuk melihat semua item dengan status tertentu.","f":"#FFFFFF"}],[{},{},{}],[{"v":"BAGIAN 5 – PERINGATAN PENTING","f":"#2E75B6","b":1},{},{}],[{"v":"5.1","f":"#1A3C5E","b":1},{"v":"Jangan Edit Kolom Biru","f":"#D6E4F7","b":1},{"v":"Kolom dengan latar biru muda berisi rumus otomatis. JANGAN diedit atau dihapus karena akan merusak kalkulasi.","f":"#F2F2F2"}],[{"v":"5.2","f":"#1A3C5E","b":1},{"v":"Backup Rutin","f":"#D6E4F7","b":1},{"v":"Simpan salinan file setiap akhir bulan dengan nama: Inventaris_KIP_MMYYYY.xlsx. Simpan di dua tempat berbeda (komputer + cloud/flashdisk).","f":"#FFFFFF"}],[{"v":"5.3","f":"#1A3C5E","b":1},{"v":"Satu Baris per Transaksi","f":"#D6E4F7","b":1},{"v":"Jangan menggabungkan beberapa transaksi dalam satu baris. Setiap penerimaan atau pengeluaran harus dicatat dalam baris terpisah.","f":"#F2F2F2"}],[{"v":"5.4","f":"#1A3C5E","b":1},{"v":"Konsistensi Kode","f":"#D6E4F7","b":1},{"v":"Gunakan kode barang yang sama persis di semua sheet. Perbedaan kecil (spasi, huruf kapital) akan menyebabkan formula tidak mengenali barang.","f":"#FFFFFF"}],[{"v":"5.5","f":"#1A3C5E","b":1},{"v":"Tanggal","f":"#D6E4F7","b":1},{"v":"Format tanggal: DD/MM/YYYY. Pastikan format konsisten di semua sheet agar formula SUMIF berbasis tanggal berfungsi dengan benar.","f":"#F2F2F2"}]]}}};
+
+/* ============================================================
+   INTERACTIVE PIVOT — dropdown-driven, recomputed live in the
+   browser from the real sheet data above. Read-only: the only
+   input is a <select>, there is no editable grid, so visitors
+   can filter/pivot but never type into or change the source data.
+   ============================================================ */
+const PIVOT_CONFIG = {
+  pakdjel: {
+    sheet:'Log Transaksi Harian', headerRow:4, dataStart:5, dataEnd:16,
+    filterField:'Status Rekonsiliasi', groupField:'Kategori Barang', valueField:'Total (Rp)',
+    filterLabel:'Filter Status Rekonsiliasi', valueLabel:'Total Nilai Transaksi (Rp)'
+  },
+  labitats: {
+    sheet:'Jadwal Fasilitas', headerRow:4, dataStart:5, dataEnd:19,
+    filterField:'Status Slot', groupField:'Asisten Lab', valueField:'Jumlah Pengguna',
+    filterLabel:'Filter Status Slot', valueLabel:'Total Jumlah Pengguna'
+  },
+  kip: {
+    sheet:'INVENTARIS', headerRow:4, dataStart:5, dataEnd:14,
+    filterField:'Kategori', groupField:'Nama Material', valueField:'Nilai Stok\n(Rp)',
+    filterLabel:'Filter Kategori Material', valueLabel:'Total Nilai Stok (Rp)'
+  }
+};
+function sheetRecords(dataKey, cfg){
+  const sheetObj = (SHEET_DATA[dataKey] || {})[cfg.sheet];
+  if(!sheetObj) return [];
+  const headerRow = sheetObj.rows[cfg.headerRow-1] || [];
+  const headers = headerRow.map(function(c){ return c && c.v != null ? String(c.v).trim() : ''; });
+  const records = [];
+  for(let r=cfg.dataStart; r<=cfg.dataEnd; r++){
+    const row = sheetObj.rows[r-1];
+    if(!row) continue;
+    const rec = {}; let hasVal = false;
+    headers.forEach(function(h,i){
+      if(!h) return;
+      const cell = row[i] || {};
+      rec[h] = cell.v;
+      if(cell.v != null && cell.v !== '') hasVal = true;
+    });
+    if(hasVal) records.push(rec);
+  }
+  return records;
+}
+function renderPivot(key){
+  const cfg = PIVOT_CONFIG[key];
+  if(!cfg) return '';
+  const records = sheetRecords(key, cfg);
+  const filterValues = Array.from(new Set(records.map(function(r){ return r[cfg.filterField]; }).filter(function(v){ return v != null && v !== ''; })));
+  return (
+    '<div class="pivot-panel" data-key="'+key+'">' +
+      '<div class="pivot-head"><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;">'+svgIcon('database')+'</svg><span>Ringkasan Pivot Interaktif — sumber: sheet "'+cfg.sheet+'", dihitung ulang otomatis saat filter diganti</span></div>' +
+      '<div class="pivot-controls">' +
+        '<label for="pivotFilter-'+key+'">'+cfg.filterLabel+'</label>' +
+        '<select id="pivotFilter-'+key+'" class="pivot-select">' +
+          '<option value="__all__">Semua</option>' +
+          filterValues.map(function(v){ return '<option value="'+encodeURIComponent(v)+'">'+escapeHtml(String(v))+'</option>'; }).join('') +
+        '</select>' +
+      '</div>' +
+      '<div class="pivot-table-wrap" id="pivotTable-'+key+'"></div>' +
+      '<div class="pivot-lockmsg"><svg class="icon" viewBox="0 0 24 24" style="width:12px;height:12px;"><path d="M12 2.3l7.7 2.8v5.6c0 5-3.2 8.2-7.7 9.9-4.5-1.7-7.7-4.9-7.7-9.9V5.1z"></path><path d="M8.7 12l2.2 2.2 4.4-4.4"></path></svg><span>Hanya untuk difilter &amp; dilihat — data sumber terkunci, tidak bisa diketik ulang oleh pengunjung.</span></div>' +
+    '</div>'
+  );
+}
+function computePivotTable(key){
+  const cfg = PIVOT_CONFIG[key];
+  if(!cfg) return;
+  const records = sheetRecords(key, cfg);
+  const sel = document.getElementById('pivotFilter-'+key);
+  const filterVal = sel ? sel.value : '__all__';
+  const filtered = filterVal === '__all__' ? records : records.filter(function(r){ return String(r[cfg.filterField]) === decodeURIComponent(filterVal); });
+  const groups = {}, order = [];
+  filtered.forEach(function(r){
+    const g = r[cfg.groupField];
+    if(g == null || g === '') return;
+    const val = typeof r[cfg.valueField] === 'number' ? r[cfg.valueField] : 0;
+    if(!groups[g]){ groups[g] = {count:0, sum:0}; order.push(g); }
+    groups[g].count++; groups[g].sum += val;
+  });
+  const rowsHtml = order.map(function(g){
+    return '<tr><td>'+escapeHtml(String(g))+'</td><td>'+groups[g].count+'</td><td>'+groups[g].sum.toLocaleString('id-ID')+'</td></tr>';
+  }).join('') || '<tr><td colspan="3" style="text-align:center;color:var(--grey-dim);">Tidak ada data untuk filter ini.</td></tr>';
+  const wrap = document.getElementById('pivotTable-'+key);
+  if(!wrap) return;
+  wrap.innerHTML =
+    '<table class="pivot-out"><thead><tr><th>'+escapeHtml(cfg.groupField)+'</th><th>Jumlah Baris</th><th>'+escapeHtml(cfg.valueLabel)+'</th></tr></thead><tbody>'+rowsHtml+'</tbody></table>' +
+    '<div class="pivot-total">Menampilkan '+filtered.length+' dari '+records.length+' baris data sumber.</div>';
+}
+function wirePivot(key){
+  const sel = document.getElementById('pivotFilter-'+key);
+  if(sel){ sel.addEventListener('change', function(){ computePivotTable(key); }); }
+  computePivotTable(key);
+}
+
+/* ============================================================
+   SPREADSHEET VIEWER
+   ============================================================ */
+function colLetter(c){
+  let s='';
+  while(c>0){ const m=(c-1)%26; s=String.fromCharCode(65+m)+s; c=Math.floor((c-1)/26); }
+  return s;
+}
+function parseRef(ref){
+  const m = ref.match(/([A-Z]+)(\d+)/);
+  let col=0; for(const ch of m[1]){ col = col*26 + (ch.charCodeAt(0)-64); }
+  return {row: parseInt(m[2],10), col: col};
+}
+function parseMerge(rangeStr){
+  const parts = rangeStr.split(':');
+  const a = parseRef(parts[0]), b = parseRef(parts[1]||parts[0]);
+  return {r1:a.row,c1:a.col,r2:b.row,c2:b.col};
+}
+function escapeHtml(s){
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function formatCellVal(v){
+  if(v == null) return '';
+  if(typeof v === 'number'){
+    if(Number.isInteger(v)) return v.toLocaleString('id-ID');
+    if(Math.abs(v) < 1) return (v*100).toFixed(1).replace('.',',') + '%';
+    return v.toLocaleString('id-ID',{maximumFractionDigits:2});
+  }
+  return escapeHtml(String(v));
+}
+function renderSheetTable(sheetObj){
+  if(!sheetObj) return '<div style="padding:24px;color:var(--grey);font-family:JetBrains Mono;font-size:12px;">Sheet tidak ditemukan.</div>';
+  const rows = sheetObj.rows || [];
+  const merges = (sheetObj.merges||[]).map(parseMerge);
+  const nRows = rows.length;
+  let nCols = 1;
+  rows.forEach(function(r){ if(r.length>nCols) nCols = r.length; });
+  const skip = {};
+  const spanMap = {};
+  merges.forEach(function(m){
+    spanMap[m.r1+'-'+m.c1] = {rowspan:m.r2-m.r1+1, colspan:m.c2-m.c1+1};
+    for(let r=m.r1;r<=m.r2;r++){
+      for(let c=m.c1;c<=m.c2;c++){
+        if(!(r===m.r1 && c===m.c1)) skip[r+'-'+c]=true;
+      }
+    }
+  });
+  let html = '<table class="xsheet"><tr class="colhdr"><td class="corner"></td>';
+  for(let c=1;c<=nCols;c++) html += '<td>'+colLetter(c)+'</td>';
+  html += '</tr>';
+  for(let r=1;r<=nRows;r++){
+    html += '<tr><td class="rowhdr">'+r+'</td>';
+    const rowData = rows[r-1] || [];
+    for(let c=1;c<=nCols;c++){
+      const key = r+'-'+c;
+      if(skip[key]) continue;
+      const cell = rowData[c-1] || {};
+      const span = spanMap[key];
+      const attrs = span ? (' rowspan="'+span.rowspan+'" colspan="'+span.colspan+'"') : '';
+      let style = '';
+      if(cell.f) style += 'background:'+cell.f+';color:#0B1420;';
+      if(cell.b) style += 'font-weight:700;';
+      html += '<td'+attrs+' style="'+style+'">'+formatCellVal(cell.v)+'</td>';
+    }
+    html += '</tr>';
+  }
+  html += '</table>';
+  return html;
+}
+
+let activeProject = null, activeSheetName = null;
+
+function openModal(key){
+  const p = PROJECTS.find(function(x){ return x.key === key; });
+  if(!p) return;
+  activeProject = p;
+  const data = SHEET_DATA[p.dataKey] || {};
+  const sheetNames = Object.keys(data);
+  activeSheetName = sheetNames[0];
+
+  // Pull the visible title/subtitle/tools from the spotlight-card itself,
+  // so the modal always matches whatever has been edited on the card face.
+  const cardEl = document.querySelector('.desk-card[data-key="'+key+'"]');
+  const titleEl = cardEl ? cardEl.querySelector('.spot-title') : null;
+  const subEl = cardEl ? cardEl.querySelector('.spot-subtitle') : null;
+  const toolsEl = cardEl ? cardEl.querySelector('.spot-tools-text') : null;
+  const periodeEl = cardEl ? cardEl.querySelector('.spot-period-text') : null;
+  const cardTitle = titleEl ? titleEl.innerHTML : p.title;
+  const cardSubtitle = subEl ? subEl.innerHTML : p.subtitle;
+  const cardPeriode = periodeEl ? periodeEl.innerHTML : p.periode;
+
+  const modal = document.getElementById('sheetModal');
+  const content = document.getElementById('modalContent');
+  content.style.setProperty('--accent', p.accent);
+  content.innerHTML =
+    '<div class="modal-head">' +
+      '<div>' +
+        '<span class="tag mono">'+p.num+'</span>' +
+        '<h3 class="editable" contenteditable="false">'+cardTitle+'</h3>' +
+        '<p class="editable" contenteditable="false">'+cardSubtitle+'</p>' +
+      '</div>' +
+      '<button class="closeBtn" id="modalClose"><svg class="icon" viewBox="0 0 24 24" style="width:16px;height:16px;">'+svgIcon('close')+'</svg></button>' +
+    '</div>' +
+    '<div class="modal-meta">'+cardPeriode+'</div>' +
+    '<div class="par-grid">' +
+      '<div class="par problem"><h4>PROBLEM</h4><p>'+p.problem+'</p></div>' +
+      '<div class="par action"><h4>ACTION</h4><p>'+p.action+'</p></div>' +
+      '<div class="par result"><h4>RESULT</h4><p>'+p.result+'</p></div>' +
+    '</div>' +
+    renderPivot(p.key) +
+    '<div class="sheet-viewer">' +
+      '<div class="sheet-instructions"><svg class="icon" viewBox="0 0 24 24" style="width:14px;height:14px;">'+svgIcon('hand')+'</svg><span>Klik tab sheet di bawah tabel untuk membuka bagian lain dari spreadsheet — warna &amp; status persis seperti file aslinya.</span></div>' +
+      '<div class="sheet-table-wrap" id="sheetTableWrap"></div>' +
+      '<div class="sheet-tabs" id="sheetTabsBar"></div>' +
+    '</div>' +
+    '<div class="dampak-table">' +
+      '<h4>DESK PLAN — DAMPAK RUMUS TERHADAP PROSES</h4>' +
+      '<table><thead><tr><th>Rumus / Fitur</th><th>Menggerakkan Bagian</th><th>Dampak Praktis</th></tr></thead><tbody>' +
+        p.dampak.map(function(row){ return '<tr><td>'+row[0]+'</td><td>'+row[1]+'</td><td>'+row[2]+'</td></tr>'; }).join('') +
+      '</tbody></table>' +
+    '</div>';
+
+  renderSheetTabs(data, sheetNames);
+  renderActiveSheet(data);
+  wirePivot(p.key);
+
+  document.getElementById('modalClose').addEventListener('click', closeModal);
+  applyEditMode();
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+}
+function renderSheetTabs(data, sheetNames){
+  const bar = document.getElementById('sheetTabsBar');
+  bar.innerHTML = sheetNames.map(function(name){
+    return '<div class="sheet-tab'+(name===activeSheetName?' active':'')+'" data-name="'+encodeURIComponent(name)+'">'+name+'</div>';
+  }).join('');
+  bar.querySelectorAll('.sheet-tab').forEach(function(tab){
+    tab.addEventListener('click', function(){
+      activeSheetName = decodeURIComponent(tab.dataset.name);
+      renderSheetTabs(data, sheetNames);
+      renderActiveSheet(data);
+    });
+  });
+}
+function renderActiveSheet(data){
+  document.getElementById('sheetTableWrap').innerHTML = renderSheetTable(data[activeSheetName]);
+}
+function closeModal(){
+  document.getElementById('sheetModal').classList.add('hidden');
+  document.body.style.overflow = '';
+}
+document.getElementById('sheetModal').addEventListener('click', function(e){
+  if(e.target.id === 'sheetModal') closeModal();
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape') closeModal();
+});
+
+/* ============================================================
+   EDIT MODE — text, icon cycling, drag reorder
+   (all guarded: the public/clean export has no #editBar, so
+   none of this can be triggered there — no button, no effect)
+   ============================================================ */
+function applyEditMode(){
+  const on = document.body.classList.contains('editmode');
+  document.querySelectorAll('.editable').forEach(function(el){ el.contentEditable = on ? 'true' : 'false'; });
+  document.querySelectorAll('.desk-card').forEach(function(el){ el.setAttribute('draggable', on ? 'true' : 'false'); });
+}
+const editToggleBtn = document.getElementById('editToggle');
+const ebHintEl = document.getElementById('ebHint');
+if(editToggleBtn){
+  editToggleBtn.addEventListener('click', function(){
+    const on = document.body.classList.toggle('editmode');
+    this.classList.toggle('active', on);
+    if(ebHintEl) ebHintEl.textContent = on
+      ? 'Mode Edit aktif — klik teks untuk mengetik langsung, klik ikon untuk gonta-ganti bentuk, seret kartu proyek untuk urutkan.'
+      : 'Mode lihat — aktifkan "Mode Edit" untuk mengubah tulisan, ikon, dan urutan kartu proyek. Simpan Editor untuk terus mengedit nanti; Unduh Versi Publik untuk dibagikan (bersih, tanpa tombol edit).';
+    applyEditMode();
+  });
+}
+
+document.addEventListener('click', function(e){
+  const slot = e.target.closest('.icon-cycle');
+  if(!slot || !document.body.classList.contains('editmode')) return;
+  const cur = slot.dataset.icon;
+  const i = ICON_POOL.indexOf(cur);
+  const next = ICON_POOL[(i+1+ICON_POOL.length) % ICON_POOL.length];
+  slot.dataset.icon = next;
+  const svg = slot.querySelector('svg');
+  if(svg) svg.innerHTML = svgIcon(next);
+});
+
+function setupDragReorder(list){
+  let dragEl = null;
+  list.querySelectorAll('.desk-card').forEach(function(card){
+    card.addEventListener('dragstart', function(){
+      if(!document.body.classList.contains('editmode')) return;
+      dragEl = card; card.classList.add('dragging');
+    });
+    card.addEventListener('dragend', function(){ card.classList.remove('dragging'); dragEl=null; });
+    card.addEventListener('dragover', function(e){
+      if(!document.body.classList.contains('editmode')) return;
+      e.preventDefault();
+      const after = getDragAfterElement(list, e.clientY);
+      if(!dragEl) return;
+      if(after == null){ list.appendChild(dragEl); } else { list.insertBefore(dragEl, after); }
+    });
+  });
+}
+function getDragAfterElement(container, y){
+  const els = [].slice.call(container.querySelectorAll('.desk-card:not(.dragging)'));
+  return els.reduce(function(closest, child){
+    const box = child.getBoundingClientRect();
+    const offset = y - box.top - box.height/2;
+    if(offset < 0 && offset > closest.offset){
+      return {offset: offset, element: child};
+    } else { return closest; }
+  }, {offset: -Infinity}).element;
+}
+
+/* ============================================================
+   DESK CARDS — wire clicks + drag reorder onto the static markup
+   (cards are plain HTML now, not regenerated from a data array,
+   so any text edits made on them are never overwritten on load)
+   ============================================================ */
+function wireDesks(){
+  const list = document.getElementById('deskList');
+  if(!list) return;
+  list.querySelectorAll('.desk-card').forEach(function(card){
+    card.addEventListener('click', function(e){
+      if(document.body.classList.contains('editmode') && (e.target.closest('.editable') || e.target.closest('.icon-cycle'))) return;
+      openModal(card.dataset.key);
+    });
+  });
+  setupDragReorder(list);
+}
+
+/* ============================================================
+   TOP OFFSET — size the sticky nav / page padding to the real
+   height of #editBar (0 in the public export, since it's absent)
+   instead of a hardcoded pixel value
+   ============================================================ */
+function layoutTopOffsets(){
+  const eb = document.getElementById('editBar');
+  const h = eb ? eb.getBoundingClientRect().height : 0;
+  document.body.style.paddingTop = h + 'px';
+  const nav = document.querySelector('.topnav');
+  if(nav) nav.style.top = h + 'px';
+}
+window.addEventListener('resize', layoutTopOffsets);
+
+/* ============================================================
+   EXPORT — reconstruct a clean standalone .html from only the
+   known portfolio elements (style + root + script), so anything
+   a host page/sandbox injects around the document never leaks
+   into the downloaded file
+   ============================================================ */
+function buildExportHTML(clean){
+  const wasEdit = document.body.classList.contains('editmode');
+  if(wasEdit){ document.body.classList.remove('editmode'); applyEditMode(); }
+
+  const styleTag = document.getElementById('portfolioStyle');
+  const rootEl = document.getElementById('portfolioRoot');
+  const scriptTag = document.getElementById('portfolioScript');
+  const root = rootEl.cloneNode(true);
+
+  if(clean){
+    const eb = root.querySelector('#editBar');
+    if(eb) eb.remove();
+    root.querySelectorAll('.editable').forEach(function(el){
+      el.removeAttribute('contenteditable');
+      el.classList.remove('editable');
+    });
+    root.querySelectorAll('.icon-cycle').forEach(function(el){ el.classList.remove('icon-cycle','clickable'); });
+    root.querySelectorAll('.desk-card').forEach(function(el){ el.removeAttribute('draggable'); });
+  }
+  // modal is always re-generated on click; ship it empty/closed
+  const modalContent = root.querySelector('#modalContent');
+  if(modalContent) modalContent.innerHTML = '';
+  const modalEl = root.querySelector('#sheetModal');
+  if(modalEl) modalEl.classList.add('hidden');
+
+  const title = 'Rokhmatul Ilmi — Portofolio Administrasi & Gudang';
+  const html = '<!DOCTYPE html>\n<html lang="id">\n<head>\n' +
+    '<meta charset="UTF-8">\n' +
+    '<meta name="viewport" content="width=device-width, initial-scale=1.0">\n' +
+    '<title>'+title+'</title>\n' +
+    styleTag.outerHTML + '\n' +
+    '</head>\n<body>\n' + root.outerHTML + '\n' +
+    '<script id="portfolioScript">' + scriptTag.textContent + '<' + '/script>\n' +
+    '</body>\n</html>';
+
+  if(wasEdit){ document.body.classList.add('editmode'); applyEditMode(); }
+  return html;
+}
+function downloadHTML(html, filename){
+  const blob = new Blob([html], {type:'text/html'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(a.href); }, 4000);
+}
+const saveEditorBtn = document.getElementById('saveEditorBtn');
+if(saveEditorBtn){
+  saveEditorBtn.addEventListener('click', function(){
+    downloadHTML(buildExportHTML(false), 'portofolio-rokhmatul-ilmi-editor.html');
+  });
+}
+const publicBtn = document.getElementById('publicBtn');
+if(publicBtn){
+  publicBtn.addEventListener('click', function(){
+    downloadHTML(buildExportHTML(true), 'portofolio-rokhmatul-ilmi.html');
+  });
+}
+
+/* ============================================================
+   IN-PAGE NAVIGATION — manual scrollIntoView so section links keep
+   working even if an outer page/sandbox intercepts anchor clicks
+   ============================================================ */
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click', function(e){
+    const id = a.getAttribute('href').slice(1);
+    const target = document.getElementById(id);
+    if(target){ target.scrollIntoView({behavior:'smooth', block:'start'}); }
+  });
+});
+
+/* ============================================================
+   INIT
+   ============================================================ */
+wireDesks();
+layoutTopOffsets();
+</script>
+</body>
+</html>
